@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mangalam Vastu Intelligence</title>
+<style>
+  :root{
+    --bg:#14181F; --panel:#1D232E; --panel2:#232B38; --line:#2E3644;
+    --text:#EDE6D6; --muted:#8B93A3; --saffron:#E8A33D; --kumkum:#C64B3A;
+    --copper:#B0703C; --good:#6FAF7C;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+  .serif{font-family:Georgia,'Times New Roman',serif}
+  header{border-bottom:1px solid var(--line);padding:16px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:10}
+  .brand-title{font-size:21px}
+  .brand-sub{font-size:10.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+  .hq-link{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+  .hq-link:hover{color:var(--saffron);border-color:var(--copper)}
+  .tabs{display:flex;gap:6px;margin-left:auto}
+  .tab-btn{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+  .tab-btn.active{background:var(--saffron);color:var(--bg);border-color:var(--saffron)}
+  .tab-btn:disabled{color:#4A5261;cursor:not-allowed}
+  main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  .section h3{margin:0 0 14px;font-family:Georgia,serif;font-size:20px;font-weight:500;color:var(--saffron)}
+  .fld{margin-bottom:14px}
+  .fld label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .fld .hint{font-size:11px;color:var(--muted);margin-top:4px}
+  input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--text);font-size:14px;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--copper)}
+  .drop{border:1.5px dashed var(--copper);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer;background:var(--bg)}
+  .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+  .fcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px}
+  .fcard img{width:100%;height:90px;object-fit:cover;border-radius:6px}
+  .fcard .fname{font-size:10.5px;color:var(--muted);margin:6px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fcard select{padding:5px 6px;font-size:11px}
+  .fcard button{margin-top:6px;width:100%;background:transparent;border:1px solid var(--line);color:var(--kumkum);border-radius:6px;padding:4px 0;font-size:11px;cursor:pointer}
+  .err{background:rgba(198,75,58,.12);border:1px solid var(--kumkum);color:#E8998C;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13.5px}
+  .cta{width:100%;background:var(--saffron);color:var(--bg);border:none;border-radius:12px;padding:16px 0;font-size:16px;font-weight:700;letter-spacing:.5px;cursor:pointer}
+  .cta:disabled{background:var(--panel2);color:var(--muted);cursor:wait}
+  .prog{text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px}
+  .badge{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--bg);border-radius:999px;padding:3px 10px;display:inline-block}
+  .scorehead{background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:6px 10px;border-bottom:1px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid var(--line)}
+  .remedy{background:var(--panel2);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+  .chatwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;height:70vh}
+  .chatlog{flex:1;overflow-y:auto;padding:18px}
+  .bubble{max-width:82%;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.65;white-space:pre-wrap;margin-bottom:12px}
+  .bubble.user{background:var(--saffron);color:var(--bg);margin-left:auto}
+  .bubble.ai{background:var(--panel2);border:1px solid var(--line)}
+  .chatbar{padding:14px;border-top:1px solid var(--line);display:flex;gap:10px}
+  .chatbar button{background:var(--saffron);color:var(--bg);border:none;border-radius:10px;padding:0 22px;font-weight:700;font-size:14px;cursor:pointer}
+  .qchip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer;margin:3px 0;display:inline-block}
+  .disclaimer{font-size:11.5px;color:var(--muted);line-height:1.6;padding:0 4px}
+  .zone-wedge{cursor:pointer}
+  @media(max-width:640px){.tabs{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <svg width="40" height="40" viewBox="0 0 40 40" id="logoMark"></svg>
+  <div style="flex:1;min-width:200px">
+    <div class="serif brand-title">Mangalam <span style="color:var(--saffron)">Vastu Intelligence</span></div>
+    <div class="brand-sub">Vastu Shastra · 16 zones · Personalised remedies</div>
+  </div>
+  <a class="hq-link" id="hqLink" href="#">← Mangalam HQ</a>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="details">1 · Details</button>
+    <button class="tab-btn" data-tab="report" disabled>2 · Report</button>
+    <button class="tab-btn" data-tab="chat" disabled>3 · Consult</button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= DETAILS ================= -->
+  <div id="tab-details">
+    <div class="grid2">
+      <div class="section">
+        <h3>Project</h3>
+        <div class="fld"><label>Project name</label><input id="projectName" placeholder="e.g. Mangalam Lifepark" /><div class="hint">Leave blank to auto-read from logo / drawings</div></div>
+        <div class="fld"><label>Location / address *</label><input id="location" placeholder="e.g. Ravet, PCMC, Pune, Maharashtra" /></div>
+        <div class="fld"><label>Google Maps link</label><input id="mapsLink" placeholder="https://maps.google.com/…" /><div class="hint">Used to understand geography &amp; orientation</div></div>
+        <div class="fld"><label>Plot / unit facing (if known)</label>
+          <select id="facing">
+            <option value="">Not sure — infer from drawings</option>
+            <option>North</option><option>North-East</option><option>East</option><option>South-East</option>
+            <option>South</option><option>South-West</option><option>West</option><option>North-West</option>
+          </select>
+        </div>
+        <div class="fld"><label>Unit / flat number (optional)</label><input id="unit" placeholder="e.g. B-1204" /></div>
+      </div>
+      <div class="section">
+        <h3>Resident</h3>
+        <div class="fld"><label>Resident name *</label><input id="residentName" placeholder="Full name" /><div class="hint">Used for name-syllable &amp; personalised direction analysis</div></div>
+        <div class="fld"><label>Date of birth *</label><input type="date" id="dob" /><div class="hint">Determines mulank, ruling planet &amp; favourable directions</div></div>
+        <div style="background:var(--panel2);border-radius:10px;padding:14px;font-size:12.5px;color:var(--muted);line-height:1.6">
+          The report personalises zone verdicts to the resident's birth number and ruling planet — the same unit can suit two residents differently. For a family, generate one report per key member.
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Drawings, photos &amp; logo</h3>
+      <div class="drop" id="dropZone">
+        <div style="font-size:15px;color:var(--saffron);font-weight:600">Upload floor plan · unit plan · master layout · site photos · logo</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Click or drag &amp; drop — images or PDF · up to 8 files · a north arrow in drawings greatly improves accuracy</div>
+        <input type="file" id="fileInput" accept="image/*,application/pdf" multiple style="display:none" />
+      </div>
+      <div class="files" id="fileList"></div>
+    </div>
+
+    <div class="err" id="errBox" style="display:none"></div>
+    <button class="cta" id="genBtn">Generate Vastu Report</button>
+    <div class="prog" id="progText" style="display:none">Three analysis passes run in sequence — this takes 30–60 seconds.</div>
+  </div>
+
+  <!-- ================= REPORT ================= -->
+  <div id="tab-report" style="display:none"></div>
+
+  <!-- ================= CHAT ================= -->
+  <div id="tab-chat" style="display:none">
+    <div class="chatwrap">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--line)">
+        <div class="serif" style="font-size:18px;color:var(--saffron)">Vastu Acharya</div>
+        <div style="font-size:11.5px;color:var(--muted)">Knows your full report · ask about zones, remedies, muhurta, placements, or any Vastu doubt</div>
+      </div>
+      <div class="chatlog" id="chatLog"></div>
+      <div class="chatbar">
+        <input id="chatInput" placeholder="Ask anything about your Vastu report…" style="flex:1" />
+        <button id="chatSend">Send</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ================= CONFIG ================= */
+const API_ENDPOINT = "/api/vastu";           // Vercel serverless proxy (holds the Anthropic key)
+const MODEL = "claude-sonnet-4-6";
+const MAX_TOKENS = 2000;
+const HQ_URL = "#";                          // ← set to your Mangalam HQ URL
+document.getElementById("hqLink").href = HQ_URL;
+
+/* ================= VASTU KNOWLEDGE ================= */
+const DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const DIR_META = {
+  N:{deity:"Kubera",element:"Water",theme:"Wealth & opportunities"},
+  NNE:{deity:"Soma",element:"Water",theme:"Health & immunity"},
+  NE:{deity:"Ishanya",element:"Water",theme:"Wisdom, clarity, divinity"},
+  ENE:{deity:"Aditi",element:"Air",theme:"Recreation & joy"},
+  E:{deity:"Indra",element:"Air",theme:"Social growth & connections"},
+  ESE:{deity:"Agni-dev",element:"Air",theme:"Churning, analysis, anxiety"},
+  SE:{deity:"Agni",element:"Fire",theme:"Fire, cash flow, energy"},
+  SSE:{deity:"Pusha",element:"Fire",theme:"Strength & confidence"},
+  S:{deity:"Yama",element:"Fire",theme:"Fame, relaxation, dharma"},
+  SSW:{deity:"Pitru",element:"Earth",theme:"Expenditure & disposal"},
+  SW:{deity:"Nairitya",element:"Earth",theme:"Stability, relationships, ancestors"},
+  WSW:{deity:"Varuna-W",element:"Earth",theme:"Education & savings"},
+  W:{deity:"Varuna",element:"Water",theme:"Gains & fulfilment"},
+  WNW:{deity:"Vayu-dev",element:"Air",theme:"Depression / detox zone"},
+  NW:{deity:"Vayu",element:"Air",theme:"Support, banking, movement"},
+  NNW:{deity:"Bhallat",element:"Air",theme:"Attraction & intimacy"},
+};
+const VASTU_CONTEXT = `You are "Mangalam Vastu Acharya", an expert Vastu Shastra consultant for Mangalam Landmarks (Pune real estate developer). You have mastery of:
+- Vastu Purusha Mandala (81-pada Paramasayika grid), the 16 zones/directions and their ruling deities, elements and life-effects (N-Kubera-wealth, NE-Ishanya-clarity/divinity, E-Indra-social growth, SE-Agni-fire/cash, S-Yama-fame/relaxation, SW-Nairitya-stability/relationships, W-Varuna-gains, NW-Vayu-support/movement, plus the 8 intermediate sub-zones).
+- The 32 entrance padas (Mahendra, Jayanta etc. auspicious; Roga, Pitru, Shosha etc. inauspicious) and effects of main-door placement.
+- Pancha Mahabhoota (five elements) balance: Water(N/NE), Air(E/NW), Fire(SE/S), Earth(SW), Space(center/Brahmasthan).
+- Ideal room placements: kitchen SE (alt NW), master bedroom SW, children E/W, pooja NE, toilets W/NW (never NE/SW/Brahmasthan), staircase S/SW/W clockwise, water tanks (underground NE/N, overhead SW/W), main door per pada, heavy storage SW, study E/N/NE facing, living N/E/NE, dining W/NW.
+- Plot analysis: shape (square/rectangular ideal; extensions in NE good, SW bad; cuts in NE severe dosha), slope (down toward NE ideal), roads (shubh veedhi shoola: NE of N/E good; SW thrusts bad), surroundings (water bodies NE good, hills S/SW protective), sun path and geography.
+- Resident compatibility: from date of birth derive birth number (mulank) and destiny number; map to ruling planet and favorable directions (1-Sun-E, 2-Moon-NW, 3-Jupiter-NE, 4-Rahu-SW, 5-Mercury-N, 6-Venus-SE, 7-Ketu-SW, 8-Saturn-W, 9-Mars-S).
+- Remedies hierarchy: (a) non-structural/zero-demolition — colors, metals (copper/brass strips), mirrors, plants, salt, lighting, symbols (Swastik, Om, Vastu Purusha), pyramids, crystals, wind chimes, usage re-purposing; (b) structural — relocation of functions, door shifts, partition changes; (c) energetic/ritual — Vastu Shanti, deity placement. Always prefer practical, buildable, non-demolition remedies first.
+Tone: authoritative yet warm, practical, respectful of tradition. Be honest about uncertainty when drawings are unclear. Never invent details not visible in images; say "not discernible from drawings" instead. Vastu is a traditional knowledge system — present guidance as Vastu principles, not scientific fact.`;
+
+const FILE_KINDS = ["Floor / Unit Plan","Master Layout","Site Photo","Project Logo / Brochure"];
+
+/* ================= STATE ================= */
+let files = [];        // {name, mime, kind, data(b64), preview}
+let report = null;
+let chat = [];
+let selectedZone = "NE";
+let busy = false, chatBusy = false;
+
+/* ================= HELPERS ================= */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function verdictColor(v){ return v==="good"?"var(--good)":v==="caution"?"var(--saffron)":v==="dosha"?"var(--kumkum)":"#3A4352"; }
+function badge(v){
+  const label = v==="good"?"Balanced":v==="caution"?"Attention":v==="dosha"?"Dosha":"—";
+  return `<span class="badge" style="background:${verdictColor(v)}">${label}</span>`;
+}
+function polar(cx,cy,r,deg){ const rad=(deg-90)*Math.PI/180; return [cx+r*Math.cos(rad), cy+r*Math.sin(rad)]; }
+function wedgePath(cx,cy,r1,r2,a1,a2){
+  const [x1,y1]=polar(cx,cy,r2,a1),[x2,y2]=polar(cx,cy,r2,a2),[x3,y3]=polar(cx,cy,r1,a2),[x4,y4]=polar(cx,cy,r1,a1);
+  return `M ${x1} ${y1} A ${r2} ${r2} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${r1} ${r1} 0 0 0 ${x4} ${y4} Z`;
+}
+
+/* header logo mark */
+(function(){
+  let s = `<circle cx="20" cy="20" r="18" fill="none" stroke="var(--copper)" stroke-width="1.5"/>`;
+  [0,45,90,135].forEach(a=>{
+    const [x1,y1]=polar(20,20,18,a),[x2,y2]=polar(20,20,18,a+180);
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--copper)" stroke-width="0.7"/>`;
+  });
+  s += `<circle cx="20" cy="20" r="5" fill="var(--saffron)"/>`;
+  $("logoMark").innerHTML = s;
+})();
+
+/* ================= TABS ================= */
+function showTab(name){
+  ["details","report","chat"].forEach(t=>{
+    $("tab-"+t).style.display = t===name ? "" : "none";
+  });
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
+}
+document.querySelectorAll(".tab-btn").forEach(b=>{
+  b.addEventListener("click", ()=>{ if(!b.disabled) showTab(b.dataset.tab); });
+});
+
+/* ================= FILES (with downscaling to fit 4MB proxy limit) ================= */
+function downscaleImage(file){
+  return new Promise((resolve,reject)=>{
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      const MAX = 1600;
+      let {width:w, height:h} = img;
+      if (w>MAX || h>MAX){ const s=MAX/Math.max(w,h); w=Math.round(w*s); h=Math.round(h*s); }
+      const cv = document.createElement("canvas"); cv.width=w; cv.height=h;
+      cv.getContext("2d").drawImage(img,0,0,w,h);
+      const dataUrl = cv.toDataURL("image/jpeg",0.82);
+      URL.revokeObjectURL(url);
+      resolve({ mime:"image/jpeg", data:dataUrl.split(",")[1], preview:dataUrl });
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error("image load failed")); };
+    img.src = url;
+  });
+}
+function readAsB64(file){
+  return new Promise((resolve,reject)=>{
+    const r = new FileReader();
+    r.onload = ()=>resolve(r.result.split(",")[1]);
+    r.onerror = ()=>reject(new Error("read failed"));
+    r.readAsDataURL(file);
+  });
+}
+async function addFiles(list){
+  const arr = Array.from(list).filter(f=>f.type.startsWith("image/")||f.type==="application/pdf");
+  for (const f of arr){
+    if (files.length>=8) break;
+    if (f.type==="application/pdf"){
+      files.push({ name:f.name, mime:"application/pdf", kind:FILE_KINDS[0], data:await readAsB64(f), preview:null });
+    } else {
+      const d = await downscaleImage(f);
+      files.push({ name:f.name, mime:d.mime, kind:FILE_KINDS[0], data:d.data, preview:d.preview });
+    }
+  }
+  renderFiles();
+}
+function renderFiles(){
+  $("fileList").innerHTML = files.map((f,i)=>`
+    <div class="fcard">
+      ${f.preview ? `<img src="${f.preview}" alt="">` : `<div style="height:90px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">PDF</div>`}
+      <div class="fname">${esc(f.name)}</div>
+      <select onchange="setKind(${i},this.value)">
+        ${FILE_KINDS.map(k=>`<option ${f.kind===k?"selected":""}>${k}</option>`).join("")}
+      </select>
+      <button onclick="removeFile(${i})">Remove</button>
+    </div>`).join("");
+}
+window.setKind = (i,v)=>{ files[i].kind=v; };
+window.removeFile = (i)=>{ files.splice(i,1); renderFiles(); };
+$("dropZone").addEventListener("click", ()=>$("fileInput").click());
+$("dropZone").addEventListener("dragover", e=>e.preventDefault());
+$("dropZone").addEventListener("drop", e=>{ e.preventDefault(); addFiles(e.dataTransfer.files); });
+$("fileInput").addEventListener("change", e=>{ addFiles(e.target.files); e.target.value=""; });
+
+/* ================= API ================= */
+async function callClaude(messages){
+  const res = await fetch(API_ENDPOINT, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ model:MODEL, max_tokens:MAX_TOKENS, messages }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error((data && data.error && (data.error.message||data.error)) || ("API "+res.status));
+  return (data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n");
+}
+function parseJSON(text){
+  const clean = text.replace(/```json|```/g,"").trim();
+  const s = clean.indexOf("{"), e = clean.lastIndexOf("}");
+  if (s===-1||e===-1) throw new Error("No JSON in response");
+  return JSON.parse(clean.slice(s,e+1));
+}
+function imageBlock(f){
+  return f.mime==="application/pdf"
+    ? { type:"document", source:{ type:"base64", media_type:"application/pdf", data:f.data } }
+    : { type:"image",    source:{ type:"base64", media_type:f.mime, data:f.data } };
+}
+function form(){
+  return {
+    projectName:$("projectName").value.trim(), location:$("location").value.trim(),
+    mapsLink:$("mapsLink").value.trim(), facing:$("facing").value,
+    unit:$("unit").value.trim(), residentName:$("residentName").value.trim(), dob:$("dob").value,
+  };
+}
+function contextText(){
+  const f = form();
+  return `PROJECT CONTEXT
+Project name (as entered): ${f.projectName || "not provided — read from logo/plan images if visible"}
+Location / address: ${f.location || "not provided"}
+Google Maps link: ${f.mapsLink || "not provided"}
+Stated plot/unit facing: ${f.facing || "not stated — infer from north arrow or drawing if visible"}
+Unit / flat number: ${f.unit || "n/a"}
+RESIDENT
+Name: ${f.residentName}
+Date of birth: ${f.dob}
+Attached images (in order): ${files.map((x,i)=>`[${i+1}] ${x.kind} — ${x.name}`).join("; ")}
+Use the location to reason about geography, sun path and regional climate (e.g. Pune/Deccan plateau). If a north arrow is visible in any drawing, use it; otherwise state your assumed orientation clearly.`;
+}
+
+/* ================= REPORT GENERATION (3 passes) ================= */
+async function generateReport(){
+  const f = form();
+  const errBox = $("errBox"); errBox.style.display="none";
+  const fail = (m)=>{ errBox.textContent=m; errBox.style.display=""; };
+  if (!files.length) return fail("Please upload at least one plan, layout or photo.");
+  if (!f.residentName || !f.dob) return fail("Resident name and date of birth are required for a personalised report.");
+  if (!f.location && !f.mapsLink) return fail("Please provide the project location or a Google Maps link.");
+
+  busy = true;
+  const btn = $("genBtn"); btn.disabled=true; $("progText").style.display="";
+  const setProg = (m)=>{ btn.textContent=m; };
+  const imgs = files.map(imageBlock);
+  try{
+    setProg("Reading drawings & mapping the 16 Vastu zones…");
+    const part1 = parseJSON(await callClaude([{role:"user",content:[...imgs,{type:"text",text:
+      `${VASTU_CONTEXT}\n\n${contextText()}\n\nAnalyse the attached drawings/photos. Also read and report the project name & logo if visible in any image. Respond ONLY with compact JSON, no markdown, no preamble:\n{"projectRead":"name/logo details read from images or empty string","orientationAssumption":"one line","zones":[{"dir":"N|NNE|NE|ENE|E|ESE|SE|SSE|S|SSW|SW|WSW|W|WNW|NW|NNW","observed":"what occupies this zone, max 10 words","verdict":"good|caution|dosha","note":"effect on residents, max 12 words"} — all 16 in order],"entrance":{"direction":"","pada":"pada name if determinable","verdict":"good|caution|dosha","note":"max 20 words"}}`
+    }]}]));
+
+    setProg("Checking room placements, five elements & resident compatibility…");
+    const part2 = parseJSON(await callClaude([{role:"user",content:[...imgs,{type:"text",text:
+      `${VASTU_CONTEXT}\n\n${contextText()}\n\nOrientation assumption from earlier pass: ${part1.orientationAssumption||""}\nRespond ONLY with compact JSON:\n{"rooms":[{"room":"","location":"zone","ideal":"zone","verdict":"good|caution|dosha","note":"max 10 words"} — every identifiable room/space, max 12],"elements":[{"element":"Water|Air|Fire|Earth|Space","state":"balanced|weak|excess","note":"max 10 words"} — all 5],"resident":{"birthNumber":0,"rulingPlanet":"","favorableDirections":["",""],"compatibility":"good|caution|dosha","note":"how this dwelling suits ${f.residentName} born ${f.dob}, max 35 words"}}`
+    }]}]));
+
+    setProg("Scoring & prescribing remedies…");
+    const part3 = parseJSON(await callClaude([{role:"user",content:[{type:"text",text:
+      `${VASTU_CONTEXT}\n\n${contextText()}\n\nFindings so far:\nZONES: ${JSON.stringify(part1.zones)}\nENTRANCE: ${JSON.stringify(part1.entrance)}\nROOMS: ${JSON.stringify(part2.rooms)}\nELEMENTS: ${JSON.stringify(part2.elements)}\nRESIDENT: ${JSON.stringify(part2.resident)}\n\nSynthesise. Respond ONLY with compact JSON:\n{"score":0-100,"grade":"e.g. Shubh / Madhyam / Needs Correction","summary":"3 sentences max","strengths":["max 4, each max 12 words"],"concerns":["max 4, each max 12 words"],"remedies":[{"issue":"max 8 words","remedy":"specific actionable remedy, max 30 words","type":"non-structural|structural|energetic","priority":"high|medium|low"} — max 8, prefer non-structural]}`
+    }]}]));
+
+    report = Object.assign({}, part1, part2, part3, { generatedAt:new Date().toLocaleString() });
+    chat = [];
+    document.querySelectorAll(".tab-btn").forEach(b=>b.disabled=false);
+    renderReport(); renderChat();
+    showTab("report");
+  } catch(e){
+    console.error(e);
+    fail("Analysis failed ("+e.message+"). Please retry — occasionally the vision pass needs a second attempt.");
+  } finally{
+    busy=false; btn.disabled=false; btn.textContent="Generate Vastu Report"; $("progText").style.display="none";
+  }
+}
+$("genBtn").addEventListener("click", generateReport);
+
+/* ================= REPORT RENDER ================= */
+function compassSVG(){
+  const size=340, cx=size/2, cy=size/2;
+  const zmap={}; (report.zones||[]).forEach(z=>zmap[z.dir]=z);
+  let s = `<svg viewBox="0 0 ${size} ${size}" style="width:100%;max-width:360px">`;
+  s += `<circle cx="${cx}" cy="${cy}" r="158" fill="none" stroke="var(--line)"/>`;
+  DIRS.forEach((d,i)=>{
+    const c=i*22.5, z=zmap[d], sel=selectedZone===d;
+    const col = z?verdictColor(z.verdict):"#3A4352";
+    const [tx,ty]=polar(cx,cy,118,c);
+    s += `<g class="zone-wedge" onclick="selectZone('${d}')">
+      <path d="${wedgePath(cx,cy,62,sel?154:146,c-10.6,c+10.6)}" fill="${col}" opacity="${z?(sel?1:0.82):0.25}" stroke="var(--bg)" stroke-width="2"/>
+      <text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" font-size="${d.length>2?9:12}" font-weight="700" fill="var(--bg)">${d}</text>
+    </g>`;
+  });
+  s += `<circle cx="${cx}" cy="${cy}" r="56" fill="var(--panel2)" stroke="var(--copper)" stroke-width="1.5"/>
+    <text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="11" fill="var(--saffron)" font-weight="600" letter-spacing="2">BRAHMA</text>
+    <text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="11" fill="var(--saffron)" font-weight="600" letter-spacing="2">STHAN</text>
+    <text x="${cx}" y="22" text-anchor="middle" font-size="10" fill="var(--muted)" letter-spacing="3">UTTARA · N</text></svg>`;
+  return s;
+}
+window.selectZone = (d)=>{ selectedZone=d; renderReport(); };
+
+function renderReport(){
+  if(!report) return;
+  const f = form();
+  const r = report;
+  const sz = (r.zones||[]).find(z=>z.dir===selectedZone);
+  const meta = DIR_META[selectedZone];
+  const scoreCol = r.score>=70?"var(--good)":r.score>=45?"var(--saffron)":"var(--kumkum)";
+  $("tab-report").innerHTML = `
+  <div class="scorehead">
+    <svg viewBox="0 0 120 120" width="120" height="120">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="${scoreCol}" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="${(r.score/100)*326} 326" transform="rotate(-90 60 60)"/>
+      <text x="60" y="56" text-anchor="middle" font-size="28" font-weight="700" fill="var(--text)">${r.score}</text>
+      <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--muted)">/ 100</text>
+    </svg>
+    <div style="flex:1;min-width:240px">
+      <div class="serif" style="font-size:26px;color:var(--saffron)">${esc(f.projectName||r.projectRead||"Vastu Report")}</div>
+      <div style="font-size:13px;color:var(--muted);margin:4px 0 10px">${esc(f.residentName)} · b. ${esc(f.dob)} ${f.unit?"· Unit "+esc(f.unit):""} · ${esc(f.location)}</div>
+      <div style="display:inline-block;background:var(--copper);color:var(--bg);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:10px">${esc(r.grade)}</div>
+      <div style="font-size:14px;line-height:1.65">${esc(r.summary)}</div>
+      ${r.projectRead?`<div style="font-size:12px;color:var(--muted);margin-top:8px">Read from drawings: ${esc(r.projectRead)}</div>`:""}
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>16-Zone Directional Mandala — tap any zone</h3>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center">
+      <div>${compassSVG()}</div>
+      <div style="flex:1;min-width:260px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <span class="serif" style="font-size:24px">${selectedZone}</span>${sz?badge(sz.verdict):""}
+        </div>
+        ${meta?`<div style="font-size:12.5px;color:var(--copper);margin-bottom:10px">Deity ${meta.deity} · Element ${meta.element} · ${meta.theme}</div>`:""}
+        ${sz?`
+        <div style="font-size:14px;line-height:1.7">
+          <div style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px">Observed</div>
+          <div style="margin-bottom:10px">${esc(sz.observed)}</div>
+          <div style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px">Effect</div>
+          <div>${esc(sz.note)}</div>
+        </div>`:`<div style="color:var(--muted);font-size:13px">No reading for this zone.</div>`}
+        <div style="margin-top:14px;font-size:11.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap">
+          <span><span style="color:var(--good)">●</span> Balanced</span>
+          <span><span style="color:var(--saffron)">●</span> Attention</span>
+          <span><span style="color:var(--kumkum)">●</span> Dosha</span>
+        </div>
+        ${r.orientationAssumption?`<div style="margin-top:10px;font-size:11.5px;color:var(--muted);font-style:italic">Orientation: ${esc(r.orientationAssumption)}</div>`:""}
+      </div>
+    </div>
+  </div>
+
+  ${r.entrance?`
+  <div class="section">
+    <h3>Main Entrance</h3>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="serif" style="font-size:22px">${esc(r.entrance.direction)}</div>
+      ${r.entrance.pada?`<div style="color:var(--copper);font-size:13px">Pada: ${esc(r.entrance.pada)}</div>`:""}
+      ${badge(r.entrance.verdict)}
+    </div>
+    <div style="margin-top:8px;font-size:14px;line-height:1.65">${esc(r.entrance.note)}</div>
+  </div>`:""}
+
+  <div class="section">
+    <h3>Room-wise Placement</h3>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Space</th><th>Placed in</th><th>Ideal</th><th>Status</th><th>Note</th></tr></thead>
+      <tbody>${(r.rooms||[]).map(x=>`<tr>
+        <td style="font-weight:600">${esc(x.room)}</td><td>${esc(x.location)}</td>
+        <td style="color:var(--muted)">${esc(x.ideal)}</td><td>${badge(x.verdict)}</td>
+        <td style="color:var(--muted)">${esc(x.note)}</td></tr>`).join("")}</tbody>
+    </table></div>
+  </div>
+
+  <div class="grid2">
+    <div class="section">
+      <h3>Pancha Mahabhoota Balance</h3>
+      ${(r.elements||[]).map((el,i)=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;${i<4?"border-bottom:1px solid var(--line)":""}">
+          <div style="width:62px;font-weight:600;font-size:13.5px">${esc(el.element)}</div>
+          <span class="badge" style="background:${el.state==="balanced"?"var(--good)":el.state==="weak"?"var(--saffron)":"var(--kumkum)"}">${esc(el.state)}</span>
+          <div style="font-size:12.5px;color:var(--muted);flex:1">${esc(el.note)}</div>
+        </div>`).join("")}
+    </div>
+    <div class="section">
+      <h3>Resident Compatibility — ${esc(f.residentName)}</h3>
+      ${r.resident?`
+      <div style="font-size:14px;line-height:1.8">
+        <div><span style="color:var(--muted)">Birth number (mulank):</span> <b style="color:var(--saffron)">${esc(r.resident.birthNumber)}</b> · Ruling planet <b>${esc(r.resident.rulingPlanet)}</b></div>
+        <div><span style="color:var(--muted)">Favourable directions:</span> ${(r.resident.favorableDirections||[]).map(esc).join(", ")}</div>
+        <div style="margin:8px 0">${badge(r.resident.compatibility)}</div>
+        <div>${esc(r.resident.note)}</div>
+      </div>`:""}
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="section"><h3>Strengths</h3>
+      ${(r.strengths||[]).map(s=>`<div style="display:flex;gap:8px;padding:5px 0;font-size:14px"><span style="color:var(--good)">◆</span><span>${esc(s)}</span></div>`).join("")}
+    </div>
+    <div class="section"><h3>Concerns</h3>
+      ${(r.concerns||[]).map(s=>`<div style="display:flex;gap:8px;padding:5px 0;font-size:14px"><span style="color:var(--kumkum)">◆</span><span>${esc(s)}</span></div>`).join("")}
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Prescribed Remedies</h3>
+    ${(r.remedies||[]).map(x=>`
+      <div class="remedy" style="border-left:3px solid ${x.priority==="high"?"var(--kumkum)":x.priority==="medium"?"var(--saffron)":"var(--good)"}">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+          <b style="font-size:14px">${esc(x.issue)}</b>
+          <span style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--copper);border:1px solid var(--copper);border-radius:999px;padding:2px 8px">${esc(x.type)}</span>
+          <span style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)">${esc(x.priority)} priority</span>
+        </div>
+        <div style="font-size:13.5px;line-height:1.6">${esc(x.remedy)}</div>
+      </div>`).join("")}
+  </div>
+
+  <div class="disclaimer">
+    Generated ${esc(r.generatedAt)}. This report interprets uploaded drawings per traditional Vastu Shastra principles; accuracy depends on drawing clarity and correct north orientation. Vastu is a traditional knowledge system offered as guidance, not a scientific or legal assessment. Verify structural changes with your architect and RERA-approved plans.
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:16px">
+    <button class="cta" style="flex:1" onclick="showTab('chat')">Ask the Vastu Acharya →</button>
+    <button onclick="showTab('details')" style="background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:13px 18px;font-size:14px;cursor:pointer">New analysis</button>
+  </div>`;
+}
+window.showTab = showTab;
+
+/* ================= CHAT ================= */
+const STARTERS = [
+  "Which remedy should I do first and how exactly?",
+  "Is the kitchen position a serious dosha for my family?",
+  "What colours suit my bedroom as per my birth number?",
+  "Suggest a good muhurta approach for griha pravesh.",
+];
+function renderChat(){
+  const log = $("chatLog");
+  if (!chat.length){
+    log.innerHTML = `<div style="color:var(--muted);font-size:13.5px;line-height:2">Try asking:<br>` +
+      STARTERS.map(q=>`<div><span class="qchip" onclick="prefill('${q.replace(/'/g,"\\'")}')">${q}</span></div>`).join("") + `</div>`;
+  } else {
+    log.innerHTML = chat.map(m=>`<div class="bubble ${m.role==="user"?"user":"ai"}">${esc(m.content)}</div>`).join("") +
+      (chatBusy?`<div style="color:var(--muted);font-size:13px">Acharya is consulting the mandala…</div>`:"");
+  }
+  log.scrollTop = log.scrollHeight;
+}
+window.prefill = (q)=>{ $("chatInput").value=q; $("chatInput").focus(); };
+async function sendChat(){
+  const q = $("chatInput").value.trim();
+  if (!q || chatBusy || !report) return;
+  chat.push({role:"user",content:q});
+  $("chatInput").value="";
+  chatBusy = true; renderChat();
+  try{
+    const first = {role:"user",content:
+      `${VASTU_CONTEXT}\n\n${contextText()}\n\nFULL VASTU REPORT ALREADY GENERATED:\n${JSON.stringify(report)}\n\nYou are now chatting with the customer/resident. Answer their questions about this report, Vastu principles, remedies, muhurta, or general Vastu queries. Be concise (under 180 words), warm and practical. If they ask something outside the drawings, answer from Vastu knowledge and say when something can't be verified from the plans.\n\nFirst question: ${chat[0].content}`};
+    const rest = chat.slice(1).map(m=>({role:m.role,content:m.content}));
+    const reply = await callClaude([first, ...rest]);
+    chat.push({role:"assistant",content:reply});
+  } catch(e){
+    chat.push({role:"assistant",content:"Sorry — I couldn't reach the analysis engine. Please try again."});
+  } finally{
+    chatBusy=false; renderChat();
+  }
+}
+$("chatSend").addEventListener("click", sendChat);
+$("chatInput").addEventListener("keydown", e=>{ if(e.key==="Enter") sendChat(); });
+</script>
+</body>
+</html>
