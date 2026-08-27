@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mangalam Vastu Intelligence</title>
+<title>Mangalam Vastu Intelligence — Offline</title>
 <style>
   :root{
     --bg:#14181F; --panel:#1D232E; --panel2:#232B38; --line:#2E3644;
@@ -16,32 +16,30 @@
   header{border-bottom:1px solid var(--line);padding:16px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:10}
   .brand-title{font-size:21px}
   .brand-sub{font-size:10.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-  .hq-link{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
-  .hq-link:hover{color:var(--saffron);border-color:var(--copper)}
+  .offline-pill{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--bg);background:var(--good);border-radius:999px;padding:4px 10px;text-transform:uppercase}
   .tabs{display:flex;gap:6px;margin-left:auto}
   .tab-btn{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
   .tab-btn.active{background:var(--saffron);color:var(--bg);border-color:var(--saffron)}
   .tab-btn:disabled{color:#4A5261;cursor:not-allowed}
-  main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+  main{max-width:1000px;margin:0 auto;padding:24px 18px 60px}
   .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
   .section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
   .section h3{margin:0 0 14px;font-family:Georgia,serif;font-size:20px;font-weight:500;color:var(--saffron)}
   .fld{margin-bottom:14px}
   .fld label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .fld .hint{font-size:11px;color:var(--muted);margin-top:4px}
-  input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--text);font-size:14px;outline:none}
-  input:focus,select:focus,textarea:focus{border-color:var(--copper)}
-  .drop{border:1.5px dashed var(--copper);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer;background:var(--bg)}
-  .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+  input,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--text);font-size:14px;outline:none}
+  input:focus,select:focus{border-color:var(--copper)}
+  .roomgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .roomrow{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .roomrow .rname{font-size:13px;font-weight:600;margin-bottom:6px}
+  .drop{border:1.5px dashed var(--copper);border-radius:12px;padding:20px 16px;text-align:center;cursor:pointer;background:var(--bg)}
+  .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
   .fcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px}
-  .fcard img{width:100%;height:90px;object-fit:cover;border-radius:6px}
-  .fcard .fname{font-size:10.5px;color:var(--muted);margin:6px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .fcard select{padding:5px 6px;font-size:11px}
+  .fcard img{width:100%;height:80px;object-fit:cover;border-radius:6px}
   .fcard button{margin-top:6px;width:100%;background:transparent;border:1px solid var(--line);color:var(--kumkum);border-radius:6px;padding:4px 0;font-size:11px;cursor:pointer}
   .err{background:rgba(198,75,58,.12);border:1px solid var(--kumkum);color:#E8998C;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13.5px}
   .cta{width:100%;background:var(--saffron);color:var(--bg);border:none;border-radius:12px;padding:16px 0;font-size:16px;font-weight:700;letter-spacing:.5px;cursor:pointer}
-  .cta:disabled{background:var(--panel2);color:var(--muted);cursor:wait}
-  .prog{text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px}
   .badge{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--bg);border-radius:999px;padding:3px 10px;display:inline-block}
   .scorehead{background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -55,10 +53,18 @@
   .bubble.ai{background:var(--panel2);border:1px solid var(--line)}
   .chatbar{padding:14px;border-top:1px solid var(--line);display:flex;gap:10px}
   .chatbar button{background:var(--saffron);color:var(--bg);border:none;border-radius:10px;padding:0 22px;font-weight:700;font-size:14px;cursor:pointer}
-  .qchip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer;margin:3px 0;display:inline-block}
+  .qchip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer;margin:3px 4px 3px 0;display:inline-block}
   .disclaimer{font-size:11.5px;color:var(--muted);line-height:1.6;padding:0 4px}
   .zone-wedge{cursor:pointer}
   @media(max-width:640px){.tabs{margin-left:0;width:100%}}
+  @media print{
+    header,.tabs,#printHide,#tab-details,#tab-chat{display:none!important}
+    body{background:#fff;color:#111}
+    .section,.scorehead{background:#fff!important;border-color:#bbb;color:#111}
+    .section h3{color:#8a5a00}
+    td,th{border-color:#ccc}
+    .disclaimer,.fname,th{color:#555}
+  }
 </style>
 </head>
 <body>
@@ -66,352 +72,514 @@
   <svg width="40" height="40" viewBox="0 0 40 40" id="logoMark"></svg>
   <div style="flex:1;min-width:200px">
     <div class="serif brand-title">Mangalam <span style="color:var(--saffron)">Vastu Intelligence</span></div>
-    <div class="brand-sub">Vastu Shastra · 16 zones · Personalised remedies</div>
+    <div class="brand-sub">Embedded Shastra engine · 16 zones · 32 padas · Remedies</div>
   </div>
-  <a class="hq-link" id="hqLink" href="#">← Mangalam HQ</a>
+  <span class="offline-pill">Offline · No API</span>
   <div class="tabs">
-    <button class="tab-btn active" data-tab="details">1 · Details</button>
+    <button class="tab-btn active" data-tab="details">1 · Map the Unit</button>
     <button class="tab-btn" data-tab="report" disabled>2 · Report</button>
     <button class="tab-btn" data-tab="chat" disabled>3 · Consult</button>
   </div>
 </header>
 
 <main>
-  <!-- ================= DETAILS ================= -->
-  <div id="tab-details">
-    <div class="grid2">
-      <div class="section">
-        <h3>Project</h3>
-        <div class="fld"><label>Project name</label><input id="projectName" placeholder="e.g. Mangalam Lifepark" /><div class="hint">Leave blank to auto-read from logo / drawings</div></div>
-        <div class="fld"><label>Location / address *</label><input id="location" placeholder="e.g. Ravet, PCMC, Pune, Maharashtra" /></div>
-        <div class="fld"><label>Google Maps link</label><input id="mapsLink" placeholder="https://maps.google.com/…" /><div class="hint">Used to understand geography &amp; orientation</div></div>
-        <div class="fld"><label>Plot / unit facing (if known)</label>
-          <select id="facing">
-            <option value="">Not sure — infer from drawings</option>
-            <option>North</option><option>North-East</option><option>East</option><option>South-East</option>
-            <option>South</option><option>South-West</option><option>West</option><option>North-West</option>
-          </select>
-        </div>
-        <div class="fld"><label>Unit / flat number (optional)</label><input id="unit" placeholder="e.g. B-1204" /></div>
-      </div>
-      <div class="section">
-        <h3>Resident</h3>
-        <div class="fld"><label>Resident name *</label><input id="residentName" placeholder="Full name" /><div class="hint">Used for name-syllable &amp; personalised direction analysis</div></div>
-        <div class="fld"><label>Date of birth *</label><input type="date" id="dob" /><div class="hint">Determines mulank, ruling planet &amp; favourable directions</div></div>
-        <div style="background:var(--panel2);border-radius:10px;padding:14px;font-size:12.5px;color:var(--muted);line-height:1.6">
-          The report personalises zone verdicts to the resident's birth number and ruling planet — the same unit can suit two residents differently. For a family, generate one report per key member.
-        </div>
-      </div>
+<!-- ================= DETAILS ================= -->
+<div id="tab-details">
+  <div class="grid2">
+    <div class="section">
+      <h3>Project &amp; Resident</h3>
+      <div class="fld"><label>Project name</label><input id="projectName" placeholder="e.g. Mangalam Lifepark" /></div>
+      <div class="fld"><label>Location</label><input id="location" placeholder="e.g. Ravet, PCMC, Pune" /></div>
+      <div class="fld"><label>Unit / flat number</label><input id="unit" placeholder="e.g. B-1204" /></div>
+      <div class="fld"><label>Resident name *</label><input id="residentName" placeholder="Full name" /></div>
+      <div class="fld"><label>Date of birth *</label><input type="date" id="dob" /><div class="hint">Determines mulank, ruling planet &amp; favourable directions</div></div>
     </div>
 
     <div class="section">
-      <h3>Drawings, photos &amp; logo</h3>
-      <div class="drop" id="dropZone">
-        <div style="font-size:15px;color:var(--saffron);font-weight:600">Upload floor plan · unit plan · master layout · site photos · logo</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">Click or drag &amp; drop — images or PDF · up to 8 files · a north arrow in drawings greatly improves accuracy</div>
-        <input type="file" id="fileInput" accept="image/*,application/pdf" multiple style="display:none" />
+      <h3>Plot &amp; Surroundings</h3>
+      <div class="fld"><label>Plot / unit shape</label>
+        <select id="shape">
+          <option value="square">Square (ideal)</option>
+          <option value="rect">Rectangular (good)</option>
+          <option value="ne_ext">Extended in North-East</option>
+          <option value="sw_ext">Extended in South-West</option>
+          <option value="ne_cut">Cut / missing North-East</option>
+          <option value="sw_cut">Cut / missing South-West</option>
+          <option value="se_cut">Cut / missing South-East</option>
+          <option value="nw_cut">Cut / missing North-West</option>
+          <option value="irregular">Irregular / L-shaped</option>
+        </select>
       </div>
-      <div class="files" id="fileList"></div>
+      <div class="fld"><label>Ground slope</label>
+        <select id="slope">
+          <option value="flat">Flat / level</option>
+          <option value="ne">Slopes down toward North-East (ideal)</option>
+          <option value="n">Slopes down toward North</option>
+          <option value="e">Slopes down toward East</option>
+          <option value="sw">Slopes down toward South-West</option>
+          <option value="s">Slopes down toward South</option>
+          <option value="w">Slopes down toward West</option>
+        </select>
+      </div>
+      <div class="fld"><label>Main approach road</label>
+        <select id="road">
+          <option value="n">North road</option><option value="e">East road</option>
+          <option value="ne">North-East corner roads</option>
+          <option value="s">South road</option><option value="w">West road</option>
+          <option value="sw">South-West corner roads / SW thrust</option>
+          <option value="multi">Roads on 2+ auspicious sides</option>
+        </select>
+      </div>
+      <div class="fld"><label>Water body nearby</label>
+        <select id="water">
+          <option value="none">None</option>
+          <option value="ne">In / toward North-East (auspicious)</option>
+          <option value="n">Toward North / East</option>
+          <option value="sw">Toward South-West</option>
+          <option value="s">Toward South / South-East</option>
+        </select>
+      </div>
     </div>
-
-    <div class="err" id="errBox" style="display:none"></div>
-    <button class="cta" id="genBtn">Generate Vastu Report</button>
-    <div class="prog" id="progText" style="display:none">Three analysis passes run in sequence — this takes 30–60 seconds.</div>
   </div>
 
-  <!-- ================= REPORT ================= -->
-  <div id="tab-report" style="display:none"></div>
-
-  <!-- ================= CHAT ================= -->
-  <div id="tab-chat" style="display:none">
-    <div class="chatwrap">
-      <div style="padding:14px 18px;border-bottom:1px solid var(--line)">
-        <div class="serif" style="font-size:18px;color:var(--saffron)">Vastu Acharya</div>
-        <div style="font-size:11.5px;color:var(--muted)">Knows your full report · ask about zones, remedies, muhurta, placements, or any Vastu doubt</div>
+  <div class="section">
+    <h3>Main Entrance</h3>
+    <div class="grid2">
+      <div class="fld"><label>Entrance direction (16-zone) *</label>
+        <select id="entDir"></select>
+        <div class="hint">Direction the main door sits in, seen from the centre of the unit</div>
       </div>
-      <div class="chatlog" id="chatLog"></div>
-      <div class="chatbar">
-        <input id="chatInput" placeholder="Ask anything about your Vastu report…" style="flex:1" />
-        <button id="chatSend">Send</button>
+      <div class="fld"><label>Entrance pada (advanced, optional)</label>
+        <select id="entPada"><option value="">Not sure — use direction only</option></select>
+        <div class="hint">If the door's exact pada (1–8 on its wall) is known, it overrides the direction verdict</div>
       </div>
     </div>
   </div>
+
+  <div class="section">
+    <h3>Room-to-Zone Mapping</h3>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Looking at the floor plan, place each space in its zone (seen from the centre of the unit). Leave as "Not present" if absent.</div>
+    <div class="roomgrid" id="roomGrid"></div>
+  </div>
+
+  <div class="section">
+    <h3>Reference Drawings (optional)</h3>
+    <div class="drop" id="dropZone">
+      <div style="font-size:14px;color:var(--saffron);font-weight:600">Attach floor plan / photos for the report</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">Shown in the report as reference — offline mode does not auto-read drawings; use the mapping above</div>
+      <input type="file" id="fileInput" accept="image/*" multiple style="display:none" />
+    </div>
+    <div class="files" id="fileList"></div>
+  </div>
+
+  <div class="err" id="errBox" style="display:none"></div>
+  <button class="cta" id="genBtn">Generate Vastu Report</button>
+</div>
+
+<!-- ================= REPORT ================= -->
+<div id="tab-report" style="display:none"></div>
+
+<!-- ================= CHAT ================= -->
+<div id="tab-chat" style="display:none">
+  <div class="chatwrap">
+    <div style="padding:14px 18px;border-bottom:1px solid var(--line)">
+      <div class="serif" style="font-size:18px;color:var(--saffron)">Vastu Acharya <span style="font-size:11px;color:var(--muted)">· offline knowledge base</span></div>
+      <div style="font-size:11.5px;color:var(--muted)">Ask about your report, any direction, room placement, remedies, colours, mulank or muhurta</div>
+    </div>
+    <div class="chatlog" id="chatLog"></div>
+    <div class="chatbar">
+      <input id="chatInput" placeholder="Ask anything about Vastu…" style="flex:1" />
+      <button id="chatSend">Send</button>
+    </div>
+  </div>
+</div>
 </main>
 
 <script>
-/* ================= CONFIG ================= */
-const API_ENDPOINT = "/api/vastu";           // Vercel serverless proxy (holds the Anthropic key)
-const MODEL = "claude-sonnet-4-6";
-const MAX_TOKENS = 2000;
-const HQ_URL = "#";                          // ← set to your Mangalam HQ URL
-document.getElementById("hqLink").href = HQ_URL;
-
-/* ================= VASTU KNOWLEDGE ================= */
+/* ============================================================= */
+/*  EMBEDDED VASTU SHASTRA KNOWLEDGE BASE — works fully offline  */
+/* ============================================================= */
 const DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const DIR_FULL = {N:"North",NNE:"North of North-East",NE:"North-East (Ishanya)",ENE:"East of North-East",E:"East",ESE:"East of South-East",SE:"South-East (Agneya)",SSE:"South of South-East",S:"South",SSW:"South of South-West",SW:"South-West (Nairitya)",WSW:"West of South-West",W:"West",WNW:"West of North-West",NW:"North-West (Vayavya)",NNW:"North of North-West"};
 const DIR_META = {
-  N:{deity:"Kubera",element:"Water",theme:"Wealth & opportunities"},
-  NNE:{deity:"Soma",element:"Water",theme:"Health & immunity"},
-  NE:{deity:"Ishanya",element:"Water",theme:"Wisdom, clarity, divinity"},
-  ENE:{deity:"Aditi",element:"Air",theme:"Recreation & joy"},
-  E:{deity:"Indra",element:"Air",theme:"Social growth & connections"},
-  ESE:{deity:"Agni-dev",element:"Air",theme:"Churning, analysis, anxiety"},
-  SE:{deity:"Agni",element:"Fire",theme:"Fire, cash flow, energy"},
-  SSE:{deity:"Pusha",element:"Fire",theme:"Strength & confidence"},
-  S:{deity:"Yama",element:"Fire",theme:"Fame, relaxation, dharma"},
-  SSW:{deity:"Pitru",element:"Earth",theme:"Expenditure & disposal"},
-  SW:{deity:"Nairitya",element:"Earth",theme:"Stability, relationships, ancestors"},
-  WSW:{deity:"Varuna-W",element:"Earth",theme:"Education & savings"},
-  W:{deity:"Varuna",element:"Water",theme:"Gains & fulfilment"},
-  WNW:{deity:"Vayu-dev",element:"Air",theme:"Depression / detox zone"},
-  NW:{deity:"Vayu",element:"Air",theme:"Support, banking, movement"},
-  NNW:{deity:"Bhallat",element:"Air",theme:"Attraction & intimacy"},
+  N:{deity:"Kubera",element:"Water",theme:"Wealth & opportunities",ideal:"Living room, safe/locker (opening north), water storage"},
+  NNE:{deity:"Soma",element:"Water",theme:"Health & immunity",ideal:"Water storage, herbs/medicines, open space"},
+  NE:{deity:"Ishanya",element:"Water",theme:"Wisdom, clarity, divinity",ideal:"Pooja room, meditation, underground water tank, open & light"},
+  ENE:{deity:"Aditi",element:"Air",theme:"Recreation & joy",ideal:"Living space, seating, entertainment"},
+  E:{deity:"Indra",element:"Air",theme:"Social growth & connections",ideal:"Entrance, living room, children's study, balcony"},
+  ESE:{deity:"Agni-dev",element:"Air",theme:"Churning & analysis",ideal:"Washing/utility; avoid bedrooms"},
+  SE:{deity:"Agni",element:"Fire",theme:"Fire, cash flow, energy",ideal:"Kitchen, electrical equipment"},
+  SSE:{deity:"Pusha",element:"Fire",theme:"Strength & confidence",ideal:"Gym, kitchen extension"},
+  S:{deity:"Yama",element:"Fire",theme:"Fame, relaxation, dharma",ideal:"Bedroom (relaxation), heavy storage"},
+  SSW:{deity:"Pitru",element:"Earth",theme:"Expenditure & disposal",ideal:"Disposal, dustbin area, toilets (acceptable)"},
+  SW:{deity:"Nairitya",element:"Earth",theme:"Stability, relationships, ancestors",ideal:"Master bedroom, heavy storage, overhead tank"},
+  WSW:{deity:"Varuna-W",element:"Earth",theme:"Education & savings",ideal:"Study room, savings/records"},
+  W:{deity:"Varuna",element:"Water",theme:"Gains & fulfilment",ideal:"Dining, children's bedroom, study"},
+  WNW:{deity:"Vayu-dev",element:"Air",theme:"Detox / release",ideal:"Toilets, wash areas (best toilet zone)"},
+  NW:{deity:"Vayu",element:"Air",theme:"Support, banking, movement",ideal:"Guest bedroom, finished-goods store, girls' bedroom"},
+  NNW:{deity:"Bhallat",element:"Air",theme:"Attraction & intimacy",ideal:"Couple's bedroom (alternative), fresh flowers"},
 };
-const VASTU_CONTEXT = `You are "Mangalam Vastu Acharya", an expert Vastu Shastra consultant for Mangalam Landmarks (Pune real estate developer). You have mastery of:
-- Vastu Purusha Mandala (81-pada Paramasayika grid), the 16 zones/directions and their ruling deities, elements and life-effects (N-Kubera-wealth, NE-Ishanya-clarity/divinity, E-Indra-social growth, SE-Agni-fire/cash, S-Yama-fame/relaxation, SW-Nairitya-stability/relationships, W-Varuna-gains, NW-Vayu-support/movement, plus the 8 intermediate sub-zones).
-- The 32 entrance padas (Mahendra, Jayanta etc. auspicious; Roga, Pitru, Shosha etc. inauspicious) and effects of main-door placement.
-- Pancha Mahabhoota (five elements) balance: Water(N/NE), Air(E/NW), Fire(SE/S), Earth(SW), Space(center/Brahmasthan).
-- Ideal room placements: kitchen SE (alt NW), master bedroom SW, children E/W, pooja NE, toilets W/NW (never NE/SW/Brahmasthan), staircase S/SW/W clockwise, water tanks (underground NE/N, overhead SW/W), main door per pada, heavy storage SW, study E/N/NE facing, living N/E/NE, dining W/NW.
-- Plot analysis: shape (square/rectangular ideal; extensions in NE good, SW bad; cuts in NE severe dosha), slope (down toward NE ideal), roads (shubh veedhi shoola: NE of N/E good; SW thrusts bad), surroundings (water bodies NE good, hills S/SW protective), sun path and geography.
-- Resident compatibility: from date of birth derive birth number (mulank) and destiny number; map to ruling planet and favorable directions (1-Sun-E, 2-Moon-NW, 3-Jupiter-NE, 4-Rahu-SW, 5-Mercury-N, 6-Venus-SE, 7-Ketu-SW, 8-Saturn-W, 9-Mars-S).
-- Remedies hierarchy: (a) non-structural/zero-demolition — colors, metals (copper/brass strips), mirrors, plants, salt, lighting, symbols (Swastik, Om, Vastu Purusha), pyramids, crystals, wind chimes, usage re-purposing; (b) structural — relocation of functions, door shifts, partition changes; (c) energetic/ritual — Vastu Shanti, deity placement. Always prefer practical, buildable, non-demolition remedies first.
-Tone: authoritative yet warm, practical, respectful of tradition. Be honest about uncertainty when drawings are unclear. Never invent details not visible in images; say "not discernible from drawings" instead. Vastu is a traditional knowledge system — present guidance as Vastu principles, not scientific fact.`;
+/* 16-direction entrance verdicts (used when pada unknown) */
+const ENT_DIR = {
+  N:["good","Kubera's direction — supports wealth inflow"],
+  NNE:["good","Very auspicious — health & prosperity"],
+  NE:["good","Highly auspicious Ishanya entry — clarity & growth"],
+  ENE:["good","Cheerful, sociable entry"],
+  E:["good","Indra's direction — growth, recognition"],
+  ESE:["dosha","Brings churning & anxiety into the home"],
+  SE:["dosha","Agneya entry — aggression, cash volatility, disputes"],
+  SSE:["caution","Mixed results; needs door-level remedies"],
+  S:["caution","Acceptable only in specific padas; else heavy"],
+  SSW:["dosha","Drains finances & health"],
+  SW:["dosha","Nairitya entry — the most serious entrance dosha; instability in relationships & finances"],
+  WSW:["caution","Affects savings & children's education"],
+  W:["good","Varuna's direction — gains & fulfilment"],
+  WNW:["caution","Can bring heaviness of mind"],
+  NW:["good","Vayu entry — support systems, good for those in trading/banking"],
+  NNW:["good","Pleasant, relationship-friendly entry"],
+};
+/* 32 entrance padas: wall → 8 padas (clockwise along each wall) */
+const PADAS = {
+  North:[["Roga","dosha","Illness & negativity enter with this door"],["Naga","dosha","Hidden enemies, anxiety"],["Mukhya","good","Name, fame & prosperity"],["Bhallat","good","Abundance & inflow of wealth"],["Soma","good","Best north entry — money, peace, health"],["Bhujag","dosha","Hostility & health troubles"],["Aditi","caution","Unsettled household, especially for women"],["Diti","dosha","Tendency toward scarcity"]],
+  East:[["Shikhi","dosha","Fire risk & instability"],["Parjanya","caution","Rising expenses"],["Jayanta","good","Victory & wealth — highly auspicious"],["Mahendra (Indra)","good","Power, authority, government favour"],["Surya","good","Energy & growth, slight aggression"],["Satya","caution","False prestige, stress"],["Bhrisha","dosha","Harshness & conflicts"],["Antariksha","dosha","Losses & theft"]],
+  South:[["Anila","dosha","Concerns around children's health"],["Pusha","dosha","Bondage, servitude"],["Vitatha","caution","Falsehood, unreliable associates"],["Grihakshata","good","Material gains & wealth"],["Yama","caution","Heavy, disciplined energy — manageable"],["Gandharva","caution","Wealth lost to indulgence"],["Bhringraj","dosha","Enmity & disputes"],["Mriga","dosha","Weak health, instability"]],
+  West:[["Pitra","dosha","Ancestral debts, longevity concerns"],["Dauwarik","dosha","Burden & servitude"],["Sugriva","good","Gains & fulfilment of desires"],["Pushpadanta","good","Best west entry — prosperity"],["Varuna","good","Fortune & steady gains"],["Asura","dosha","Fear & negativity"],["Shosha","dosha","Steady drain of wealth & health"],["Papyakshma","dosha","Disease & degradation"]],
+};
+/* Room placement matrix: ideal / ok / bad / severe zones */
+const ROOMS = [
+  {id:"kitchen",name:"Kitchen",ideal:["SE"],ok:["NW","SSE","ESE"],bad:["N","W","SW","NNE"],severe:["NE","C"],why:"Agni belongs in the Fire corner (SE); in NE it burns clarity & health, in SW it destabilises relationships"},
+  {id:"master",name:"Master Bedroom",ideal:["SW"],ok:["S","W","WSW","SSW","NNW"],bad:["SE","NE","E"],severe:["C"],why:"The head of family draws stability from Earth-heavy SW; SE brings quarrels, NE causes restlessness"},
+  {id:"kids",name:"Children's Bedroom",ideal:["W","E"],ok:["NW","N","WSW"],bad:["SW","SE"],severe:[],why:"W/E support growth & study; SW makes children dominate parents"},
+  {id:"guest",name:"Guest Bedroom",ideal:["NW"],ok:["W","N"],bad:["SW","SE"],severe:[],why:"Vayu (NW) keeps guests comfortable yet moving"},
+  {id:"pooja",name:"Pooja Room",ideal:["NE"],ok:["E","N","NNE","ENE"],bad:["S","SW","SE"],severe:[],why:"Ishanya is the seat of divinity; south placements invite restlessness"},
+  {id:"living",name:"Living Room",ideal:["NE","N","E"],ok:["NW","ENE","C"],bad:["SW"],severe:[],why:"Light social zones suit gathering spaces"},
+  {id:"dining",name:"Dining",ideal:["W"],ok:["NW","E","S"],bad:[],severe:[],why:"Varuna (W) governs fulfilment — ideal for meals"},
+  {id:"toilet1",name:"Toilet / Bath 1",ideal:["WNW"],ok:["W","NW","SSW","S","WSW"],bad:["SW","N","E","SE"],severe:["NE","C","NNE"],why:"Toilets belong in disposal zones (W of NW); in NE/Brahmasthan they drain health, wisdom & wealth"},
+  {id:"toilet2",name:"Toilet / Bath 2",ideal:["WNW"],ok:["W","NW","SSW","S","WSW"],bad:["SW","N","E","SE"],severe:["NE","C","NNE"],why:"Same rule as Toilet 1"},
+  {id:"stairs",name:"Staircase",ideal:["SW","S","W"],ok:["SSW","WSW","SE"],bad:["NE","N","E"],severe:["C"],why:"Heavy rising mass suits Earth zones; in centre or NE it presses down growth"},
+  {id:"store",name:"Store / Heavy Storage",ideal:["SW","WSW"],ok:["S","SSW","W"],bad:["NE","N"],severe:[],why:"Weight anchors the SW; clutter in NE blocks clarity"},
+  {id:"study",name:"Study",ideal:["WSW","E","NE"],ok:["N","W"],bad:["SE"],severe:[],why:"WSW rules education & savings; E/NE sharpen the mind"},
+  {id:"ugtank",name:"Underground Water Tank / Borewell",ideal:["NE","N"],ok:["NNE","E"],bad:["S","SE","W"],severe:["SW"],why:"Water beneath the NE uplifts; beneath SW it erodes the family's foundation"},
+  {id:"ohtank",name:"Overhead Water Tank",ideal:["SW","W"],ok:["WSW","S"],bad:["NE","SE"],severe:[],why:"Weight above suits SW; above NE it caps growth"},
+  {id:"septic",name:"Septic Tank",ideal:["WNW"],ok:["NNW","W","SSW"],bad:["N","E","S"],severe:["NE","SE","SW","C"],why:"Waste must sit in release zones; in NE/SE/SW it corrupts the strongest energies"},
+  {id:"balcony",name:"Balcony / Open Deck",ideal:["N","E","NE"],ok:["ENE","NNE"],bad:["SW"],severe:[],why:"Openness in light zones invites prana; open SW leaks stability"},
+  {id:"safe",name:"Safe / Locker",ideal:["N"],ok:["SW"],bad:["SE"],severe:[],why:"Kubera rules the north — the safe should open toward north"},
+  {id:"utility",name:"Wash / Utility",ideal:["ESE"],ok:["WNW","NW","SSW"],bad:["NE"],severe:[],why:"Churning activity suits ESE"},
+];
+const ZONE_OPTIONS = [["","Not present"],...DIRS.map(d=>[d,d+" — "+DIR_FULL[d]]),["C","Center (Brahmasthan)"]];
+/* Element ↔ zone map for Pancha Mahabhoota scoring */
+const ELEMENT_ZONES = {Water:["N","NNE","NE"],Air:["E","ENE","ESE","NW","WNW","NNW"],Fire:["SE","SSE","S"],Earth:["SW","SSW","WSW"],Space:["C"]};
+const FIRE_ROOMS = ["kitchen"]; const WATER_ROOMS = ["ugtank"]; const WASTE_ROOMS = ["toilet1","toilet2","septic","utility"]; const HEAVY_ROOMS = ["store","stairs","ohtank","master"];
+/* Mulank (birth number) table */
+const MULANK = {
+  1:{planet:"Sun",dirs:["E","NE"],colors:"gold, orange, copper tones",note:"Leadership energy; east-facing work desk suits you"},
+  2:{planet:"Moon",dirs:["NW","N"],colors:"white, cream, silver",note:"Sensitive nature; keep NW clutter-free and moonlit"},
+  3:{planet:"Jupiter",dirs:["NE","N"],colors:"yellow, saffron",note:"Wisdom-seeker; strengthen NE with light & pooja"},
+  4:{planet:"Rahu",dirs:["SW","W"],colors:"smoky blue, grey",note:"Ground yourself with a strong, heavy SW"},
+  5:{planet:"Mercury",dirs:["N","E"],colors:"green, emerald",note:"Commerce & communication; keep north active and green"},
+  6:{planet:"Venus",dirs:["SE","NW"],colors:"white, pink, light blue",note:"Comfort-lover; a balanced SE keeps finances flowing"},
+  7:{planet:"Ketu",dirs:["SW","NE"],colors:"grey, pastel mixes",note:"Spiritual bent; meditate in the NE"},
+  8:{planet:"Saturn",dirs:["W","SW"],colors:"deep blue, charcoal",note:"Discipline pays; honour the west with gratitude"},
+  9:{planet:"Mars",dirs:["S","SE"],colors:"red, maroon, coral",note:"Warrior energy; a healthy south zone fuels your drive"},
+};
+/* Remedies knowledge base, keyed by issue code */
+const REMEDY_KB = {
+  toilet_NE:{issue:"Toilet in North-East",remedy:"Keep lid closed & door always shut; place a bowl of sea salt inside (replace weekly); fix a copper strip across the door threshold; keep the zone brightly lit. Long-term: repurpose to wash/store if feasible.",type:"non-structural",priority:"high"},
+  toilet_C:{issue:"Toilet in Brahmasthan",remedy:"Most serious dosha — keep scrupulously clean, salt bowl + camphor, threshold copper strip; plan structural relocation with your architect at first opportunity.",type:"structural",priority:"high"},
+  kitchen_NE:{issue:"Kitchen in North-East",remedy:"Shift cooking hob to the SE corner of the kitchen itself; cook facing east; paint walls light yellow; place a Vastu pyramid above the hob. Structural relocation to SE is the lasting cure.",type:"non-structural",priority:"high"},
+  kitchen_SW:{issue:"Kitchen in South-West",remedy:"Use earthy colours, keep heavy storage in the kitchen's SW, cook facing east, and add a copper Swastik on the south wall.",type:"non-structural",priority:"high"},
+  kitchen_N:{issue:"Kitchen in North",remedy:"Fire in Kubera's water zone strains finances — use green-toned decor, keep a money plant in the north of the kitchen, hob toward the room's SE.",type:"non-structural",priority:"medium"},
+  master_off:{issue:"Master bedroom not in South-West",remedy:"Occupy the SW-most bedroom if possible; else place the bed in the SW corner of the room, head toward south or west, and add heavy wooden furniture in the room's SW.",type:"non-structural",priority:"medium"},
+  master_SE:{issue:"Master bedroom in South-East",remedy:"Agni under the couple's bed breeds friction — use calming blues/whites, a copper pyramid under the bed's centre, and avoid red decor. Consider swapping with another room.",type:"non-structural",priority:"high"},
+  stairs_C:{issue:"Staircase over Brahmasthan",remedy:"Keep the centre visually open — light colours beneath, a Vastu pyramid at the core, nothing stored under the stairs.",type:"non-structural",priority:"high"},
+  stairs_NE:{issue:"Staircase in North-East",remedy:"Paint it light, keep it spotless, place a full-height mirror on the NE wall to visually expand the zone; long-term relocation to SW/S/W advised.",type:"non-structural",priority:"high"},
+  ent_dosha:{issue:"Inauspicious main entrance",remedy:"Install a wooden threshold (dehleez); fix copper Swastik + Om above the door; nine red bindis or a Vastu strip on the frame per pada correction; keep the entry bright, clean and squeak-free; a nameplate with the family name strengthens ownership energy.",type:"non-structural",priority:"high"},
+  ent_caution:{issue:"Entrance needs strengthening",remedy:"Threshold strip, bright lighting, auspicious torans, and a clean, decorated entry; avoid shoes/clutter directly at the door line.",type:"non-structural",priority:"medium"},
+  ne_cut:{issue:"North-East cut / missing",remedy:"Fix a large mirror on the inner NE wall to virtually extend the zone; keep the NE light, low and clutter-free; a small water feature or tulsi at the NE-most point.",type:"non-structural",priority:"high"},
+  sw_cut:{issue:"South-West cut / missing",remedy:"Anchor the SW-most corner with heavy planters or stone; a lead/Vastu pyramid at the corner; avoid mirrors in SW.",type:"non-structural",priority:"high"},
+  se_cut:{issue:"South-East cut",remedy:"Strengthen Agni with a red lamp or salt lamp kept lit each evening in the SE-most point.",type:"non-structural",priority:"medium"},
+  nw_cut:{issue:"North-West cut",remedy:"A small wind chime or moving element (fan, mobile) in the NW-most point restores Vayu.",type:"non-structural",priority:"low"},
+  sw_ext:{issue:"South-West extension",remedy:"Extensions in SW destabilise — keep the extended part heavy, closed and used for storage; a boundary-level pyramid correction helps.",type:"non-structural",priority:"medium"},
+  slope_sw:{issue:"Slope falling toward South-West",remedy:"Raise SW ground level with planters/paving where possible; keep SW boundary walls taller and heavier than NE.",type:"structural",priority:"medium"},
+  road_sw:{issue:"South-West road thrust",remedy:"A boundary wall slightly taller on the SW with a convex Vastu mirror facing the thrust deflects the impact.",type:"non-structural",priority:"medium"},
+  water_sw:{issue:"Water body toward South-West",remedy:"Screen the SW view with tall dense plants; keep interior SW heavy and elevated.",type:"non-structural",priority:"medium"},
+  ugtank_SW:{issue:"Borewell / UG tank in South-West",remedy:"Serious foundation dosha — keep it covered and sealed, place a heavy stone slab above with a Vastu pyramid; consult on relocation for new construction.",type:"structural",priority:"high"},
+  septic_bad:{issue:"Septic tank in a prohibited zone",remedy:"Keep it sealed and odour-free; copper strip perimeter; camphor evaporation nearby weekly; plan relocation to W-of-NW in any renovation.",type:"structural",priority:"high"},
+  pooja_off:{issue:"Pooja room outside North-East",remedy:"Face east while praying wherever the mandir sits; keep a secondary small altar or diya in the home's NE corner daily.",type:"non-structural",priority:"low"},
+  element_fix:{issue:"Element imbalance",remedy:"Rebalance with zone colours: N–green/blue, NE–white/light yellow, E–greens, SE–reds/oranges, S–reds/pinks, SW–earthy browns/yellows, W–blues/whites, NW–whites/greys, and matching materials (water NE, plants E, lamps SE, stone SW, metals NW).",type:"non-structural",priority:"low"},
+  resident_fix:{issue:"Resident-direction alignment",remedy:"Orient the work desk and bed-head toward the resident's favourable directions; use the ruling planet's colours in personal spaces.",type:"non-structural",priority:"low"},
+  brahmasthan:{issue:"Keep Brahmasthan open",remedy:"The centre of the home should stay light, open and clutter-free — it is the lung of the house.",type:"non-structural",priority:"low"},
+};
 
-const FILE_KINDS = ["Floor / Unit Plan","Master Layout","Site Photo","Project Logo / Brochure"];
-
-/* ================= STATE ================= */
-let files = [];        // {name, mime, kind, data(b64), preview}
+/* ============================================================= */
+/*  STATE + HELPERS                                              */
+/* ============================================================= */
+let files = [];
 let report = null;
 let chat = [];
 let selectedZone = "NE";
-let busy = false, chatBusy = false;
-
-/* ================= HELPERS ================= */
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
+const $ = (id)=>document.getElementById(id);
+const esc = (s)=>String(s ?? "").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function verdictColor(v){ return v==="good"?"var(--good)":v==="caution"?"var(--saffron)":v==="dosha"?"var(--kumkum)":"#3A4352"; }
-function badge(v){
-  const label = v==="good"?"Balanced":v==="caution"?"Attention":v==="dosha"?"Dosha":"—";
-  return `<span class="badge" style="background:${verdictColor(v)}">${label}</span>`;
-}
-function polar(cx,cy,r,deg){ const rad=(deg-90)*Math.PI/180; return [cx+r*Math.cos(rad), cy+r*Math.sin(rad)]; }
+function badge(v){ const l=v==="good"?"Balanced":v==="caution"?"Attention":v==="dosha"?"Dosha":"—";
+  return `<span class="badge" style="background:${verdictColor(v)}">${l}</span>`; }
+function polar(cx,cy,r,deg){ const rad=(deg-90)*Math.PI/180; return [cx+r*Math.cos(rad),cy+r*Math.sin(rad)]; }
 function wedgePath(cx,cy,r1,r2,a1,a2){
   const [x1,y1]=polar(cx,cy,r2,a1),[x2,y2]=polar(cx,cy,r2,a2),[x3,y3]=polar(cx,cy,r1,a2),[x4,y4]=polar(cx,cy,r1,a1);
   return `M ${x1} ${y1} A ${r2} ${r2} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${r1} ${r1} 0 0 0 ${x4} ${y4} Z`;
 }
-
-/* header logo mark */
-(function(){
-  let s = `<circle cx="20" cy="20" r="18" fill="none" stroke="var(--copper)" stroke-width="1.5"/>`;
-  [0,45,90,135].forEach(a=>{
-    const [x1,y1]=polar(20,20,18,a),[x2,y2]=polar(20,20,18,a+180);
-    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--copper)" stroke-width="0.7"/>`;
-  });
-  s += `<circle cx="20" cy="20" r="5" fill="var(--saffron)"/>`;
-  $("logoMark").innerHTML = s;
+(function(){ // header mark
+  let s=`<circle cx="20" cy="20" r="18" fill="none" stroke="var(--copper)" stroke-width="1.5"/>`;
+  [0,45,90,135].forEach(a=>{const[x1,y1]=polar(20,20,18,a),[x2,y2]=polar(20,20,18,a+180);
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--copper)" stroke-width="0.7"/>`;});
+  s+=`<circle cx="20" cy="20" r="5" fill="var(--saffron)"/>`; $("logoMark").innerHTML=s;
 })();
 
-/* ================= TABS ================= */
-function showTab(name){
-  ["details","report","chat"].forEach(t=>{
-    $("tab-"+t).style.display = t===name ? "" : "none";
-  });
-  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
-}
-document.querySelectorAll(".tab-btn").forEach(b=>{
-  b.addEventListener("click", ()=>{ if(!b.disabled) showTab(b.dataset.tab); });
-});
+/* Tabs */
+function showTab(n){ ["details","report","chat"].forEach(t=>$("tab-"+t).style.display=t===n?"":"none");
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===n)); }
+window.showTab = showTab;
+document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{ if(!b.disabled) showTab(b.dataset.tab); }));
 
-/* ================= FILES (with downscaling to fit 4MB proxy limit) ================= */
-function downscaleImage(file){
-  return new Promise((resolve,reject)=>{
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = ()=>{
-      const MAX = 1600;
-      let {width:w, height:h} = img;
-      if (w>MAX || h>MAX){ const s=MAX/Math.max(w,h); w=Math.round(w*s); h=Math.round(h*s); }
-      const cv = document.createElement("canvas"); cv.width=w; cv.height=h;
-      cv.getContext("2d").drawImage(img,0,0,w,h);
-      const dataUrl = cv.toDataURL("image/jpeg",0.82);
-      URL.revokeObjectURL(url);
-      resolve({ mime:"image/jpeg", data:dataUrl.split(",")[1], preview:dataUrl });
-    };
-    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error("image load failed")); };
-    img.src = url;
-  });
-}
-function readAsB64(file){
-  return new Promise((resolve,reject)=>{
+/* Build form controls */
+$("entDir").innerHTML = DIRS.map(d=>`<option value="${d}" ${d==="E"?"selected":""}>${d} — ${DIR_FULL[d]}</option>`).join("");
+$("entPada").innerHTML = `<option value="">Not sure — use direction only</option>` +
+  Object.entries(PADAS).map(([wall,list])=>
+    `<optgroup label="${wall} wall (pada 1 → 8)">` +
+    list.map((p,i)=>`<option value="${wall}|${i}">${wall} ${i+1} · ${p[0]}</option>`).join("") + `</optgroup>`).join("");
+$("roomGrid").innerHTML = ROOMS.map(r=>`
+  <div class="roomrow">
+    <div class="rname">${r.name}</div>
+    <select id="room_${r.id}">${ZONE_OPTIONS.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select>
+  </div>`).join("");
+/* sensible defaults for a quick demo run */
+[["kitchen","SE"],["master","SW"],["pooja","NE"],["living","N"],["toilet1","WNW"]].forEach(([id,z])=>{ $("room_"+id).value=z; });
+
+/* Reference images (display only) */
+function addFiles(list){
+  Array.from(list).filter(f=>f.type.startsWith("image/")).slice(0,6-files.length).forEach(f=>{
     const r = new FileReader();
-    r.onload = ()=>resolve(r.result.split(",")[1]);
-    r.onerror = ()=>reject(new Error("read failed"));
-    r.readAsDataURL(file);
+    r.onload = ()=>{ files.push({name:f.name,preview:r.result}); renderFiles(); };
+    r.readAsDataURL(f);
   });
-}
-async function addFiles(list){
-  const arr = Array.from(list).filter(f=>f.type.startsWith("image/")||f.type==="application/pdf");
-  for (const f of arr){
-    if (files.length>=8) break;
-    if (f.type==="application/pdf"){
-      files.push({ name:f.name, mime:"application/pdf", kind:FILE_KINDS[0], data:await readAsB64(f), preview:null });
-    } else {
-      const d = await downscaleImage(f);
-      files.push({ name:f.name, mime:d.mime, kind:FILE_KINDS[0], data:d.data, preview:d.preview });
-    }
-  }
-  renderFiles();
 }
 function renderFiles(){
   $("fileList").innerHTML = files.map((f,i)=>`
-    <div class="fcard">
-      ${f.preview ? `<img src="${f.preview}" alt="">` : `<div style="height:90px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">PDF</div>`}
-      <div class="fname">${esc(f.name)}</div>
-      <select onchange="setKind(${i},this.value)">
-        ${FILE_KINDS.map(k=>`<option ${f.kind===k?"selected":""}>${k}</option>`).join("")}
-      </select>
-      <button onclick="removeFile(${i})">Remove</button>
-    </div>`).join("");
+    <div class="fcard"><img src="${f.preview}" alt=""><div class="fname" style="font-size:10.5px;color:var(--muted);margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name)}</div>
+    <button onclick="removeFile(${i})">Remove</button></div>`).join("");
 }
-window.setKind = (i,v)=>{ files[i].kind=v; };
 window.removeFile = (i)=>{ files.splice(i,1); renderFiles(); };
-$("dropZone").addEventListener("click", ()=>$("fileInput").click());
-$("dropZone").addEventListener("dragover", e=>e.preventDefault());
-$("dropZone").addEventListener("drop", e=>{ e.preventDefault(); addFiles(e.dataTransfer.files); });
-$("fileInput").addEventListener("change", e=>{ addFiles(e.target.files); e.target.value=""; });
+$("dropZone").addEventListener("click",()=>$("fileInput").click());
+$("dropZone").addEventListener("dragover",e=>e.preventDefault());
+$("dropZone").addEventListener("drop",e=>{e.preventDefault();addFiles(e.dataTransfer.files);});
+$("fileInput").addEventListener("change",e=>{addFiles(e.target.files);e.target.value="";});
 
-/* ================= API ================= */
-async function callClaude(messages){
-  const res = await fetch(API_ENDPOINT, {
-    method:"POST",
-    headers:{ "Content-Type":"application/json" },
-    body: JSON.stringify({ model:MODEL, max_tokens:MAX_TOKENS, messages }),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error((data && data.error && (data.error.message||data.error)) || ("API "+res.status));
-  return (data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n");
+/* ============================================================= */
+/*  THE OFFLINE VASTU ENGINE                                     */
+/* ============================================================= */
+function mulankOf(dobStr){
+  const day = parseInt(dobStr.split("-")[2],10);
+  let n = day; while(n>9){ n = String(n).split("").reduce((a,c)=>a+ +c,0); }
+  return n;
 }
-function parseJSON(text){
-  const clean = text.replace(/```json|```/g,"").trim();
-  const s = clean.indexOf("{"), e = clean.lastIndexOf("}");
-  if (s===-1||e===-1) throw new Error("No JSON in response");
-  return JSON.parse(clean.slice(s,e+1));
+function dirGroup(d){ // 16-dir → cardinal-ish group for compatibility check
+  return {N:"N",NNE:"NE",NE:"NE",ENE:"E",E:"E",ESE:"SE",SE:"SE",SSE:"S",S:"S",SSW:"SW",SW:"SW",WSW:"W",W:"W",WNW:"NW",NW:"NW",NNW:"N"}[d];
 }
-function imageBlock(f){
-  return f.mime==="application/pdf"
-    ? { type:"document", source:{ type:"base64", media_type:"application/pdf", data:f.data } }
-    : { type:"image",    source:{ type:"base64", media_type:f.mime, data:f.data } };
-}
-function form(){
-  return {
+function runEngine(){
+  const f = {
     projectName:$("projectName").value.trim(), location:$("location").value.trim(),
-    mapsLink:$("mapsLink").value.trim(), facing:$("facing").value,
     unit:$("unit").value.trim(), residentName:$("residentName").value.trim(), dob:$("dob").value,
+    shape:$("shape").value, slope:$("slope").value, road:$("road").value, water:$("water").value,
+    entDir:$("entDir").value, entPada:$("entPada").value,
   };
-}
-function contextText(){
-  const f = form();
-  return `PROJECT CONTEXT
-Project name (as entered): ${f.projectName || "not provided — read from logo/plan images if visible"}
-Location / address: ${f.location || "not provided"}
-Google Maps link: ${f.mapsLink || "not provided"}
-Stated plot/unit facing: ${f.facing || "not stated — infer from north arrow or drawing if visible"}
-Unit / flat number: ${f.unit || "n/a"}
-RESIDENT
-Name: ${f.residentName}
-Date of birth: ${f.dob}
-Attached images (in order): ${files.map((x,i)=>`[${i+1}] ${x.kind} — ${x.name}`).join("; ")}
-Use the location to reason about geography, sun path and regional climate (e.g. Pune/Deccan plateau). If a north arrow is visible in any drawing, use it; otherwise state your assumed orientation clearly.`;
-}
+  const placements = ROOMS.map(r=>({...r, zone:$("room_"+r.id).value})).filter(r=>r.zone);
 
-/* ================= REPORT GENERATION (3 passes) ================= */
-async function generateReport(){
-  const f = form();
-  const errBox = $("errBox"); errBox.style.display="none";
-  const fail = (m)=>{ errBox.textContent=m; errBox.style.display=""; };
-  if (!files.length) return fail("Please upload at least one plan, layout or photo.");
-  if (!f.residentName || !f.dob) return fail("Resident name and date of birth are required for a personalised report.");
-  if (!f.location && !f.mapsLink) return fail("Please provide the project location or a Google Maps link.");
-
-  busy = true;
-  const btn = $("genBtn"); btn.disabled=true; $("progText").style.display="";
-  const setProg = (m)=>{ btn.textContent=m; };
-  const imgs = files.map(imageBlock);
-  try{
-    setProg("Reading drawings & mapping the 16 Vastu zones…");
-    const part1 = parseJSON(await callClaude([{role:"user",content:[...imgs,{type:"text",text:
-      `${VASTU_CONTEXT}\n\n${contextText()}\n\nAnalyse the attached drawings/photos. Also read and report the project name & logo if visible in any image. Respond ONLY with compact JSON, no markdown, no preamble:\n{"projectRead":"name/logo details read from images or empty string","orientationAssumption":"one line","zones":[{"dir":"N|NNE|NE|ENE|E|ESE|SE|SSE|S|SSW|SW|WSW|W|WNW|NW|NNW","observed":"what occupies this zone, max 10 words","verdict":"good|caution|dosha","note":"effect on residents, max 12 words"} — all 16 in order],"entrance":{"direction":"","pada":"pada name if determinable","verdict":"good|caution|dosha","note":"max 20 words"}}`
-    }]}]));
-
-    setProg("Checking room placements, five elements & resident compatibility…");
-    const part2 = parseJSON(await callClaude([{role:"user",content:[...imgs,{type:"text",text:
-      `${VASTU_CONTEXT}\n\n${contextText()}\n\nOrientation assumption from earlier pass: ${part1.orientationAssumption||""}\nRespond ONLY with compact JSON:\n{"rooms":[{"room":"","location":"zone","ideal":"zone","verdict":"good|caution|dosha","note":"max 10 words"} — every identifiable room/space, max 12],"elements":[{"element":"Water|Air|Fire|Earth|Space","state":"balanced|weak|excess","note":"max 10 words"} — all 5],"resident":{"birthNumber":0,"rulingPlanet":"","favorableDirections":["",""],"compatibility":"good|caution|dosha","note":"how this dwelling suits ${f.residentName} born ${f.dob}, max 35 words"}}`
-    }]}]));
-
-    setProg("Scoring & prescribing remedies…");
-    const part3 = parseJSON(await callClaude([{role:"user",content:[{type:"text",text:
-      `${VASTU_CONTEXT}\n\n${contextText()}\n\nFindings so far:\nZONES: ${JSON.stringify(part1.zones)}\nENTRANCE: ${JSON.stringify(part1.entrance)}\nROOMS: ${JSON.stringify(part2.rooms)}\nELEMENTS: ${JSON.stringify(part2.elements)}\nRESIDENT: ${JSON.stringify(part2.resident)}\n\nSynthesise. Respond ONLY with compact JSON:\n{"score":0-100,"grade":"e.g. Shubh / Madhyam / Needs Correction","summary":"3 sentences max","strengths":["max 4, each max 12 words"],"concerns":["max 4, each max 12 words"],"remedies":[{"issue":"max 8 words","remedy":"specific actionable remedy, max 30 words","type":"non-structural|structural|energetic","priority":"high|medium|low"} — max 8, prefer non-structural]}`
-    }]}]));
-
-    report = Object.assign({}, part1, part2, part3, { generatedAt:new Date().toLocaleString() });
-    chat = [];
-    document.querySelectorAll(".tab-btn").forEach(b=>b.disabled=false);
-    renderReport(); renderChat();
-    showTab("report");
-  } catch(e){
-    console.error(e);
-    fail("Analysis failed ("+e.message+"). Please retry — occasionally the vision pass needs a second attempt.");
-  } finally{
-    busy=false; btn.disabled=false; btn.textContent="Generate Vastu Report"; $("progText").style.display="none";
-  }
-}
-$("genBtn").addEventListener("click", generateReport);
-
-/* ================= REPORT RENDER ================= */
-function compassSVG(){
-  const size=340, cx=size/2, cy=size/2;
-  const zmap={}; (report.zones||[]).forEach(z=>zmap[z.dir]=z);
-  let s = `<svg viewBox="0 0 ${size} ${size}" style="width:100%;max-width:360px">`;
-  s += `<circle cx="${cx}" cy="${cy}" r="158" fill="none" stroke="var(--line)"/>`;
-  DIRS.forEach((d,i)=>{
-    const c=i*22.5, z=zmap[d], sel=selectedZone===d;
-    const col = z?verdictColor(z.verdict):"#3A4352";
-    const [tx,ty]=polar(cx,cy,118,c);
-    s += `<g class="zone-wedge" onclick="selectZone('${d}')">
-      <path d="${wedgePath(cx,cy,62,sel?154:146,c-10.6,c+10.6)}" fill="${col}" opacity="${z?(sel?1:0.82):0.25}" stroke="var(--bg)" stroke-width="2"/>
-      <text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" font-size="${d.length>2?9:12}" font-weight="700" fill="var(--bg)">${d}</text>
-    </g>`;
+  /* ---- rooms ---- */
+  const roomRows = placements.map(r=>{
+    let verdict="caution", note="Non-standard placement — see remedies";
+    if (r.severe.includes(r.zone)){ verdict="dosha"; note=r.why; }
+    else if (r.bad.includes(r.zone)){ verdict="dosha"; note=r.why; }
+    else if (r.ideal.includes(r.zone)){ verdict="good"; note="Ideal placement — "+r.why.split(";")[0]; }
+    else if (r.ok.includes(r.zone)){ verdict="good"; note="Acceptable placement"; }
+    return { room:r.name, id:r.id, location:r.zone==="C"?"Center":r.zone, zone:r.zone,
+      ideal:r.ideal.join("/")||"—", verdict, note, severe:r.severe.includes(r.zone) };
   });
-  s += `<circle cx="${cx}" cy="${cy}" r="56" fill="var(--panel2)" stroke="var(--copper)" stroke-width="1.5"/>
-    <text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="11" fill="var(--saffron)" font-weight="600" letter-spacing="2">BRAHMA</text>
-    <text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="11" fill="var(--saffron)" font-weight="600" letter-spacing="2">STHAN</text>
-    <text x="${cx}" y="22" text-anchor="middle" font-size="10" fill="var(--muted)" letter-spacing="3">UTTARA · N</text></svg>`;
+
+  /* ---- zones (worst occupant wins) ---- */
+  const zoneBuckets = {}; DIRS.forEach(d=>zoneBuckets[d]=[]);
+  const centerBucket = [];
+  roomRows.forEach(r=>{ (r.zone==="C"?centerBucket:zoneBuckets[r.zone]).push(r); });
+  const rank = {dosha:0,caution:1,good:2};
+  const zones = DIRS.map(d=>{
+    const occ = zoneBuckets[d];
+    if (!occ.length) return { dir:d, observed:"No major activity mapped", verdict:null, note:DIR_META[d].theme };
+    const worst = occ.slice().sort((a,b)=>rank[a.verdict]-rank[b.verdict])[0];
+    return { dir:d, observed:occ.map(o=>o.room).join(", "), verdict:worst.verdict,
+      note:worst.verdict==="good"?`Supports ${DIR_META[d].theme.toLowerCase()}`:worst.note };
+  });
+
+  /* ---- entrance ---- */
+  let entrance;
+  if (f.entPada){
+    const [wall,idx] = f.entPada.split("|");
+    const p = PADAS[wall][+idx];
+    entrance = { direction:f.entDir+" ("+wall+" wall)", pada:p[0], verdict:p[1], note:p[2] };
+  } else {
+    const [v,n] = ENT_DIR[f.entDir];
+    entrance = { direction:f.entDir+" — "+DIR_FULL[f.entDir], pada:"", verdict:v, note:n };
+  }
+
+  /* ---- plot ---- */
+  const plotFindings = [];
+  const shapeMap = { square:["good","Square plot — the most stable Vastu form"], rect:["good","Rectangular plot — favourable proportions"],
+    ne_ext:["good","North-East extension — amplifies growth & clarity"], sw_ext:["caution","South-West extension — needs anchoring","sw_ext"],
+    ne_cut:["dosha","North-East cut — blocks wisdom, health & wealth inflow","ne_cut"], sw_cut:["dosha","South-West cut — destabilises relationships & savings","sw_cut"],
+    se_cut:["caution","South-East cut — weakens Agni & cash flow","se_cut"], nw_cut:["caution","North-West cut — weakens support systems","nw_cut"],
+    irregular:["caution","Irregular form — energies scatter; anchor SW, open NE"] };
+  plotFindings.push({label:"Shape",...toF(shapeMap[f.shape])});
+  const slopeMap = { flat:["good","Level ground — neutral & steady"], ne:["good","Slope toward NE — classic wealth-conducive gradient"],
+    n:["good","Slope toward North — favourable"], e:["good","Slope toward East — favourable"],
+    sw:["dosha","Slope toward SW — energy drains from the foundation","slope_sw"], s:["caution","Slope toward South — mildly heavy","slope_sw"], w:["caution","Slope toward West — acceptable"] };
+  plotFindings.push({label:"Slope",...toF(slopeMap[f.slope])});
+  const roadMap = { n:["good","North road — Kubera's approach"], e:["good","East road — Indra's approach"],
+    ne:["good","NE corner roads — highly auspicious"], s:["caution","South road — acceptable with a strong compound wall"],
+    w:["good","West road — gains-oriented approach"], sw:["dosha","SW road thrust — pressure on stability","road_sw"],
+    multi:["good","Multiple auspicious-side roads — strong connectivity"] };
+  plotFindings.push({label:"Road",...toF(roadMap[f.road])});
+  const waterMap = { none:["good","No adjacent water body — neutral"], ne:["good","Water toward NE — among the finest external features"],
+    n:["good","Water toward N/E — favourable"], sw:["dosha","Water toward SW — undermines the anchor zone","water_sw"],
+    s:["caution","Water toward S/SE — clashes with Agni"] };
+  plotFindings.push({label:"Water body",...toF(waterMap[f.water])});
+  function toF(a){ return {verdict:a[0], note:a[1], code:a[2]||null}; }
+
+  /* ---- elements ---- */
+  const elements = Object.entries(ELEMENT_ZONES).map(([el,zs])=>{
+    const occ = roomRows.filter(r=>zs.includes(r.zone));
+    let state="balanced", note="Zone activity aligned";
+    const clash = occ.find(r=>
+      (el==="Water"&&(FIRE_ROOMS.includes(r.id)||WASTE_ROOMS.includes(r.id))) ||
+      (el==="Fire"&&(WATER_ROOMS.includes(r.id)||WASTE_ROOMS.includes(r.id))) ||
+      (el==="Earth"&&(WATER_ROOMS.includes(r.id)||WASTE_ROOMS.includes(r.id))) ||
+      (el==="Space"&&occ.length>0));
+    if (el==="Space"){
+      if (centerBucket.length){ state="excess"; note="Brahmasthan occupied by "+centerBucket.map(r=>r.room).join(", "); }
+      else note="Centre kept open — excellent";
+    } else if (clash){ state="weak"; note=clash.room+" disturbs the "+el+" field"; }
+    else if (!occ.length && el!=="Space"){ note="Zone quiet — keep it clean & purposeful"; }
+    else if (el==="Fire" && occ.some(r=>FIRE_ROOMS.includes(r.id))){ note="Agni seated in its own corner"; }
+    else if (el==="Earth" && occ.some(r=>HEAVY_ROOMS.includes(r.id))){ note="Weight anchors the Earth field"; }
+    return { element:el, state, note };
+  });
+
+  /* ---- resident ---- */
+  const mk = mulankOf(f.dob);
+  const M = MULANK[mk];
+  const entGroup = dirGroup(f.entDir);
+  const masterZone = (roomRows.find(r=>r.id==="master")||{}).zone;
+  const alignedEnt = M.dirs.includes(entGroup);
+  const alignedBed = masterZone && M.dirs.includes(dirGroup(masterZone));
+  const compat = alignedEnt||alignedBed ? "good" : "caution";
+  const resident = { birthNumber:mk, rulingPlanet:M.planet, favorableDirections:M.dirs.map(d=>DIR_FULL[d]||d), colors:M.colors,
+    compatibility:compat,
+    note:`${f.residentName}'s mulank ${mk} (${M.planet}) favours ${M.dirs.join(" & ")}. ${alignedEnt?"The entrance aligns with these directions — supportive.":alignedBed?"The master bedroom aligns with the favourable axis.":"Neither entrance nor bedroom sits on the favourable axis — orient bed-head and desk toward "+M.dirs.join("/")+" and use "+M.colors+" in personal spaces."} ${M.note}.` };
+
+  /* ---- remedies ---- */
+  const remedies = [];
+  const add = (code)=>{ if (REMEDY_KB[code] && !remedies.some(r=>r.issue===REMEDY_KB[code].issue)) remedies.push({...REMEDY_KB[code]}); };
+  roomRows.forEach(r=>{
+    if (r.id.startsWith("toilet") && (r.zone==="NE"||r.zone==="NNE")) add("toilet_NE");
+    if (r.id.startsWith("toilet") && r.zone==="C") add("toilet_C");
+    if (r.id==="kitchen"){ if(r.zone==="NE"||r.zone==="NNE") add("kitchen_NE"); else if(r.zone==="SW") add("kitchen_SW"); else if(r.zone==="N") add("kitchen_N"); }
+    if (r.id==="master"){ if(r.zone==="SE") add("master_SE"); else if(r.verdict!=="good") add("master_off"); }
+    if (r.id==="stairs"){ if(r.zone==="C") add("stairs_C"); else if(r.zone==="NE") add("stairs_NE"); }
+    if (r.id==="ugtank" && r.zone==="SW") add("ugtank_SW");
+    if (r.id==="septic" && r.verdict==="dosha") add("septic_bad");
+    if (r.id==="pooja" && r.verdict!=="good") add("pooja_off");
+  });
+  if (entrance.verdict==="dosha") add("ent_dosha");
+  else if (entrance.verdict==="caution") add("ent_caution");
+  plotFindings.forEach(p=>{ if(p.code) add(p.code); });
+  if (elements.some(e=>e.state!=="balanced")) add("element_fix");
+  if (compat!=="good") add("resident_fix");
+  if (!remedies.length) add("brahmasthan");
+
+  /* ---- score ---- */
+  let score = 100;
+  const ded = (v,sev)=>{ if(v==="dosha") score -= sev?14:8; else if(v==="caution") score -= 3; };
+  roomRows.forEach(r=>ded(r.verdict,r.severe));
+  ded(entrance.verdict,true); if(entrance.verdict==="dosha") score-=4;
+  plotFindings.forEach(p=>ded(p.verdict,false));
+  elements.forEach(e=>{ if(e.state!=="balanced") score-=3; });
+  if (compat!=="good") score-=4;
+  score = Math.max(8, Math.min(98, Math.round(score)));
+  const grade = score>=80?"Shubh — Highly Favourable":score>=65?"Uttam — Favourable":score>=50?"Madhyam — Mixed, Correctable":score>=35?"Needs Correction":"Serious Doshas — Remediation Advised";
+
+  const strengths = [];
+  roomRows.filter(r=>r.verdict==="good").slice(0,3).forEach(r=>strengths.push(r.room+" well placed in "+r.location));
+  plotFindings.filter(p=>p.verdict==="good").slice(0,2).forEach(p=>strengths.push(p.note));
+  if (entrance.verdict==="good") strengths.unshift("Auspicious main entrance ("+(entrance.pada||f.entDir)+")");
+  const concerns = [];
+  if (entrance.verdict!=="good") concerns.push("Entrance: "+entrance.note);
+  roomRows.filter(r=>r.verdict==="dosha").slice(0,3).forEach(r=>concerns.push(r.room+" in "+r.location));
+  plotFindings.filter(p=>p.verdict!=="good").slice(0,2).forEach(p=>concerns.push(p.note));
+
+  const summary = `${f.projectName||"This unit"} scores ${score}/100 on the embedded Vastu engine — ${grade.split("—")[0].trim()}. ` +
+    (concerns.length?`Primary attention areas: ${concerns.slice(0,2).join("; ")}. `:"No major doshas detected. ") +
+    `${remedies.filter(r=>r.type==="non-structural").length} of ${remedies.length} prescribed remedies are non-structural and can be applied immediately.`;
+
+  return { form:f, zones, entrance, rooms:roomRows, elements, resident, plotFindings,
+    score, grade, summary, strengths:strengths.slice(0,4), concerns:concerns.slice(0,4),
+    remedies, generatedAt:new Date().toLocaleString() };
+}
+
+/* ============================================================= */
+/*  GENERATE + RENDER REPORT                                     */
+/* ============================================================= */
+$("genBtn").addEventListener("click",()=>{
+  const errBox=$("errBox"); errBox.style.display="none";
+  if (!$("residentName").value.trim() || !$("dob").value){
+    errBox.textContent="Resident name and date of birth are required for a personalised report.";
+    errBox.style.display=""; return;
+  }
+  report = runEngine();
+  chat = [];
+  document.querySelectorAll(".tab-btn").forEach(b=>b.disabled=false);
+  renderReport(); renderChat(); showTab("report");
+});
+
+function compassSVG(){
+  const size=340,cx=size/2,cy=size/2;
+  const zmap={}; report.zones.forEach(z=>zmap[z.dir]=z);
+  let s=`<svg viewBox="0 0 ${size} ${size}" style="width:100%;max-width:360px"><circle cx="${cx}" cy="${cy}" r="158" fill="none" stroke="var(--line)"/>`;
+  DIRS.forEach((d,i)=>{
+    const c=i*22.5,z=zmap[d],sel=selectedZone===d;
+    const col=z&&z.verdict?verdictColor(z.verdict):"#3A4352";
+    const [tx,ty]=polar(cx,cy,118,c);
+    s+=`<g class="zone-wedge" onclick="selectZone('${d}')"><path d="${wedgePath(cx,cy,62,sel?154:146,c-10.6,c+10.6)}" fill="${col}" opacity="${z&&z.verdict?(sel?1:.82):.3}" stroke="var(--bg)" stroke-width="2"/><text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" font-size="${d.length>2?9:12}" font-weight="700" fill="var(--bg)">${d}</text></g>`;
+  });
+  s+=`<circle cx="${cx}" cy="${cy}" r="56" fill="var(--panel2)" stroke="var(--copper)" stroke-width="1.5"/><text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="11" fill="var(--saffron)" font-weight="600" letter-spacing="2">BRAHMA</text><text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="11" fill="var(--saffron)" font-weight="600" letter-spacing="2">STHAN</text><text x="${cx}" y="22" text-anchor="middle" font-size="10" fill="var(--muted)" letter-spacing="3">UTTARA · N</text></svg>`;
   return s;
 }
-window.selectZone = (d)=>{ selectedZone=d; renderReport(); };
+window.selectZone=(d)=>{ selectedZone=d; renderReport(); };
 
 function renderReport(){
   if(!report) return;
-  const f = form();
-  const r = report;
-  const sz = (r.zones||[]).find(z=>z.dir===selectedZone);
-  const meta = DIR_META[selectedZone];
-  const scoreCol = r.score>=70?"var(--good)":r.score>=45?"var(--saffron)":"var(--kumkum)";
-  $("tab-report").innerHTML = `
+  const r=report, f=r.form;
+  const sz=r.zones.find(z=>z.dir===selectedZone), meta=DIR_META[selectedZone];
+  const scoreCol=r.score>=70?"var(--good)":r.score>=45?"var(--saffron)":"var(--kumkum)";
+  $("tab-report").innerHTML=`
   <div class="scorehead">
     <svg viewBox="0 0 120 120" width="120" height="120">
       <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/>
-      <circle cx="60" cy="60" r="52" fill="none" stroke="${scoreCol}" stroke-width="10" stroke-linecap="round"
-        stroke-dasharray="${(r.score/100)*326} 326" transform="rotate(-90 60 60)"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="${scoreCol}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(r.score/100)*326} 326" transform="rotate(-90 60 60)"/>
       <text x="60" y="56" text-anchor="middle" font-size="28" font-weight="700" fill="var(--text)">${r.score}</text>
       <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--muted)">/ 100</text>
     </svg>
     <div style="flex:1;min-width:240px">
-      <div class="serif" style="font-size:26px;color:var(--saffron)">${esc(f.projectName||r.projectRead||"Vastu Report")}</div>
-      <div style="font-size:13px;color:var(--muted);margin:4px 0 10px">${esc(f.residentName)} · b. ${esc(f.dob)} ${f.unit?"· Unit "+esc(f.unit):""} · ${esc(f.location)}</div>
+      <div class="serif" style="font-size:26px;color:var(--saffron)">${esc(f.projectName||"Vastu Report")}</div>
+      <div style="font-size:13px;color:var(--muted);margin:4px 0 10px">${esc(f.residentName)} · b. ${esc(f.dob)} ${f.unit?"· Unit "+esc(f.unit):""} ${f.location?"· "+esc(f.location):""}</div>
       <div style="display:inline-block;background:var(--copper);color:var(--bg);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:10px">${esc(r.grade)}</div>
       <div style="font-size:14px;line-height:1.65">${esc(r.summary)}</div>
-      ${r.projectRead?`<div style="font-size:12px;color:var(--muted);margin-top:8px">Read from drawings: ${esc(r.projectRead)}</div>`:""}
     </div>
   </div>
 
@@ -420,28 +588,21 @@ function renderReport(){
     <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center">
       <div>${compassSVG()}</div>
       <div style="flex:1;min-width:260px">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-          <span class="serif" style="font-size:24px">${selectedZone}</span>${sz?badge(sz.verdict):""}
-        </div>
-        ${meta?`<div style="font-size:12.5px;color:var(--copper);margin-bottom:10px">Deity ${meta.deity} · Element ${meta.element} · ${meta.theme}</div>`:""}
-        ${sz?`
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="serif" style="font-size:24px">${selectedZone}</span>${sz&&sz.verdict?badge(sz.verdict):""}</div>
+        <div style="font-size:12.5px;color:var(--copper);margin-bottom:10px">Deity ${meta.deity} · Element ${meta.element} · ${meta.theme}</div>
         <div style="font-size:14px;line-height:1.7">
           <div style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px">Observed</div>
           <div style="margin-bottom:10px">${esc(sz.observed)}</div>
-          <div style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px">Effect</div>
-          <div>${esc(sz.note)}</div>
-        </div>`:`<div style="color:var(--muted);font-size:13px">No reading for this zone.</div>`}
-        <div style="margin-top:14px;font-size:11.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap">
-          <span><span style="color:var(--good)">●</span> Balanced</span>
-          <span><span style="color:var(--saffron)">●</span> Attention</span>
-          <span><span style="color:var(--kumkum)">●</span> Dosha</span>
+          <div style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px">Guidance</div>
+          <div>${esc(sz.verdict?sz.note:("Ideal use: "+meta.ideal))}</div>
         </div>
-        ${r.orientationAssumption?`<div style="margin-top:10px;font-size:11.5px;color:var(--muted);font-style:italic">Orientation: ${esc(r.orientationAssumption)}</div>`:""}
+        <div style="margin-top:14px;font-size:11.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap">
+          <span><span style="color:var(--good)">●</span> Balanced</span><span><span style="color:var(--saffron)">●</span> Attention</span><span><span style="color:var(--kumkum)">●</span> Dosha</span><span><span style="color:#3A4352">●</span> Unmapped</span>
+        </div>
       </div>
     </div>
   </div>
 
-  ${r.entrance?`
   <div class="section">
     <h3>Main Entrance</h3>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
@@ -450,113 +611,144 @@ function renderReport(){
       ${badge(r.entrance.verdict)}
     </div>
     <div style="margin-top:8px;font-size:14px;line-height:1.65">${esc(r.entrance.note)}</div>
-  </div>`:""}
+  </div>
+
+  <div class="section">
+    <h3>Plot &amp; Surroundings</h3>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Aspect</th><th>Status</th><th>Reading</th></tr></thead>
+      <tbody>${r.plotFindings.map(p=>`<tr><td style="font-weight:600">${esc(p.label)}</td><td>${badge(p.verdict)}</td><td style="color:var(--muted)">${esc(p.note)}</td></tr>`).join("")}</tbody>
+    </table></div>
+  </div>
 
   <div class="section">
     <h3>Room-wise Placement</h3>
     <div style="overflow-x:auto"><table>
       <thead><tr><th>Space</th><th>Placed in</th><th>Ideal</th><th>Status</th><th>Note</th></tr></thead>
-      <tbody>${(r.rooms||[]).map(x=>`<tr>
-        <td style="font-weight:600">${esc(x.room)}</td><td>${esc(x.location)}</td>
-        <td style="color:var(--muted)">${esc(x.ideal)}</td><td>${badge(x.verdict)}</td>
-        <td style="color:var(--muted)">${esc(x.note)}</td></tr>`).join("")}</tbody>
+      <tbody>${r.rooms.map(x=>`<tr><td style="font-weight:600">${esc(x.room)}</td><td>${esc(x.location)}</td><td style="color:var(--muted)">${esc(x.ideal)}</td><td>${badge(x.verdict)}</td><td style="color:var(--muted)">${esc(x.note)}</td></tr>`).join("")}</tbody>
     </table></div>
   </div>
 
   <div class="grid2">
-    <div class="section">
-      <h3>Pancha Mahabhoota Balance</h3>
-      ${(r.elements||[]).map((el,i)=>`
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;${i<4?"border-bottom:1px solid var(--line)":""}">
-          <div style="width:62px;font-weight:600;font-size:13.5px">${esc(el.element)}</div>
-          <span class="badge" style="background:${el.state==="balanced"?"var(--good)":el.state==="weak"?"var(--saffron)":"var(--kumkum)"}">${esc(el.state)}</span>
-          <div style="font-size:12.5px;color:var(--muted);flex:1">${esc(el.note)}</div>
-        </div>`).join("")}
+    <div class="section"><h3>Pancha Mahabhoota Balance</h3>
+      ${r.elements.map((el,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;${i<4?"border-bottom:1px solid var(--line)":""}">
+        <div style="width:62px;font-weight:600;font-size:13.5px">${esc(el.element)}</div>
+        <span class="badge" style="background:${el.state==="balanced"?"var(--good)":el.state==="weak"?"var(--saffron)":"var(--kumkum)"}">${esc(el.state)}</span>
+        <div style="font-size:12.5px;color:var(--muted);flex:1">${esc(el.note)}</div></div>`).join("")}
     </div>
-    <div class="section">
-      <h3>Resident Compatibility — ${esc(f.residentName)}</h3>
-      ${r.resident?`
+    <div class="section"><h3>Resident Compatibility — ${esc(f.residentName)}</h3>
       <div style="font-size:14px;line-height:1.8">
-        <div><span style="color:var(--muted)">Birth number (mulank):</span> <b style="color:var(--saffron)">${esc(r.resident.birthNumber)}</b> · Ruling planet <b>${esc(r.resident.rulingPlanet)}</b></div>
-        <div><span style="color:var(--muted)">Favourable directions:</span> ${(r.resident.favorableDirections||[]).map(esc).join(", ")}</div>
+        <div><span style="color:var(--muted)">Birth number (mulank):</span> <b style="color:var(--saffron)">${r.resident.birthNumber}</b> · Ruling planet <b>${esc(r.resident.rulingPlanet)}</b></div>
+        <div><span style="color:var(--muted)">Favourable directions:</span> ${r.resident.favorableDirections.map(esc).join(", ")}</div>
+        <div><span style="color:var(--muted)">Supportive colours:</span> ${esc(r.resident.colors)}</div>
         <div style="margin:8px 0">${badge(r.resident.compatibility)}</div>
         <div>${esc(r.resident.note)}</div>
-      </div>`:""}
+      </div>
     </div>
   </div>
 
   <div class="grid2">
-    <div class="section"><h3>Strengths</h3>
-      ${(r.strengths||[]).map(s=>`<div style="display:flex;gap:8px;padding:5px 0;font-size:14px"><span style="color:var(--good)">◆</span><span>${esc(s)}</span></div>`).join("")}
-    </div>
-    <div class="section"><h3>Concerns</h3>
-      ${(r.concerns||[]).map(s=>`<div style="display:flex;gap:8px;padding:5px 0;font-size:14px"><span style="color:var(--kumkum)">◆</span><span>${esc(s)}</span></div>`).join("")}
-    </div>
+    <div class="section"><h3>Strengths</h3>${r.strengths.map(s=>`<div style="display:flex;gap:8px;padding:5px 0;font-size:14px"><span style="color:var(--good)">◆</span><span>${esc(s)}</span></div>`).join("")||`<div style="color:var(--muted);font-size:13px">Apply remedies to build strengths.</div>`}</div>
+    <div class="section"><h3>Concerns</h3>${r.concerns.map(s=>`<div style="display:flex;gap:8px;padding:5px 0;font-size:14px"><span style="color:var(--kumkum)">◆</span><span>${esc(s)}</span></div>`).join("")||`<div style="color:var(--muted);font-size:13px">No significant concerns detected.</div>`}</div>
   </div>
 
   <div class="section">
     <h3>Prescribed Remedies</h3>
-    ${(r.remedies||[]).map(x=>`
-      <div class="remedy" style="border-left:3px solid ${x.priority==="high"?"var(--kumkum)":x.priority==="medium"?"var(--saffron)":"var(--good)"}">
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
-          <b style="font-size:14px">${esc(x.issue)}</b>
-          <span style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--copper);border:1px solid var(--copper);border-radius:999px;padding:2px 8px">${esc(x.type)}</span>
-          <span style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)">${esc(x.priority)} priority</span>
-        </div>
-        <div style="font-size:13.5px;line-height:1.6">${esc(x.remedy)}</div>
-      </div>`).join("")}
+    ${r.remedies.map(x=>`<div class="remedy" style="border-left:3px solid ${x.priority==="high"?"var(--kumkum)":x.priority==="medium"?"var(--saffron)":"var(--good)"}">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+        <b style="font-size:14px">${esc(x.issue)}</b>
+        <span style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--copper);border:1px solid var(--copper);border-radius:999px;padding:2px 8px">${esc(x.type)}</span>
+        <span style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)">${esc(x.priority)} priority</span>
+      </div><div style="font-size:13.5px;line-height:1.6">${esc(x.remedy)}</div></div>`).join("")}
   </div>
 
-  <div class="disclaimer">
-    Generated ${esc(r.generatedAt)}. This report interprets uploaded drawings per traditional Vastu Shastra principles; accuracy depends on drawing clarity and correct north orientation. Vastu is a traditional knowledge system offered as guidance, not a scientific or legal assessment. Verify structural changes with your architect and RERA-approved plans.
-  </div>
+  ${files.length?`<div class="section"><h3>Reference Drawings</h3><div class="files">${files.map(x=>`<div class="fcard"><img src="${x.preview}" alt=""></div>`).join("")}</div></div>`:""}
 
-  <div style="display:flex;gap:10px;margin-top:16px">
+  <div class="disclaimer">Generated ${esc(r.generatedAt)} by the embedded offline Vastu engine (deterministic Shastra rules — no internet or AI used). Accuracy depends on correct zone mapping by the user. Vastu is a traditional knowledge system offered as guidance, not a scientific or legal assessment. Verify structural changes with your architect and RERA-approved plans.</div>
+
+  <div id="printHide" style="display:flex;gap:10px;margin-top:16px">
     <button class="cta" style="flex:1" onclick="showTab('chat')">Ask the Vastu Acharya →</button>
+    <button onclick="window.print()" style="background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:13px 18px;font-size:14px;cursor:pointer">Print / Save PDF</button>
     <button onclick="showTab('details')" style="background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:13px 18px;font-size:14px;cursor:pointer">New analysis</button>
   </div>`;
 }
-window.showTab = showTab;
 
-/* ================= CHAT ================= */
-const STARTERS = [
-  "Which remedy should I do first and how exactly?",
-  "Is the kitchen position a serious dosha for my family?",
-  "What colours suit my bedroom as per my birth number?",
-  "Suggest a good muhurta approach for griha pravesh.",
-];
+/* ============================================================= */
+/*  OFFLINE VASTU ACHARYA (keyword knowledge base + report data) */
+/* ============================================================= */
+function acharyaAnswer(qRaw){
+  const q = qRaw.toLowerCase();
+  const has = (...ks)=>ks.some(k=>q.includes(k));
+  const r = report;
+
+  if (has("score","grade","rating","kitna","overall")) 
+    return `This unit scores ${r.score}/100 — ${r.grade}.\n\n${r.summary}`;
+  if (has("remed","upay","solution","fix","correct"))
+    return "Prescribed remedies, in priority order:\n\n"+r.remedies.map((x,i)=>`${i+1}. ${x.issue} [${x.priority}]\n   → ${x.remedy}`).join("\n\n");
+  if (has("entrance","main door","dwar","door"))
+    return `Main entrance: ${r.entrance.direction}${r.entrance.pada?" · Pada "+r.entrance.pada:""} — ${r.entrance.verdict==="good"?"auspicious":r.entrance.verdict==="caution"?"needs strengthening":"a dosha"}.\n${r.entrance.note}\n\nGeneral rule: N/NE/E and specific padas like Soma, Jayanta, Mahendra & Pushpadanta are the finest entries; SW and padas like Roga, Shosha or Pitra need firm remedies.`;
+  if (has("mulank","birth number","planet","lucky number","numerology"))
+    return `${r.form.residentName}: mulank ${r.resident.birthNumber}, ruled by ${r.resident.rulingPlanet}.\nFavourable directions: ${r.resident.favorableDirections.join(", ")}.\nSupportive colours: ${r.resident.colors}.\n\n${r.resident.note}`;
+  if (has("colour","color","paint"))
+    return `Zone colour guide — N: greens & blues (Kubera/water); NE: white, light yellow (purity); E: fresh greens; SE: reds, oranges, pinks (Agni); S: reds & coral; SW: earthy browns, beiges, yellows (grounding); W: blues & whites (Varuna); NW: whites & light greys (Vayu); Brahmasthan: light, open shades.\n\nPersonally for ${r.form.residentName} (mulank ${r.resident.birthNumber}): ${r.resident.colors} in bedroom & workspace.`;
+  if (has("brahmasthan","center","centre"))
+    return "The Brahmasthan is the energetic lung of the home — its centre. Keep it open, light, and free of heavy structures, toilets, staircases or storage. A blocked centre presses on every other zone. If construction already occupies it, keep it immaculately clean, use light colours, and place a Vastu pyramid at the core.";
+  if (has("muhurta","griha pravesh","housewarming","pooja date","shubh din"))
+    return "For griha pravesh, tradition favours: the periods around Vasant Panchami, Akshaya Tritiya, Gudi Padwa and Dussehra; the bright fortnight (Shukla Paksha); and days when Venus and Jupiter are not combust. Avoid Pitru Paksha, Adhik Maas and Holashtak. Have a panchang-verified muhurta fixed by your family purohit with the residents' rashis — then perform Vastu Shanti before first entry, boiling milk in the kitchen's SE as the opening act.";
+  if (has("pyramid")) return "Vastu pyramids act as energy correctors — placed at a dosha point (a cut corner, above a wrongly-placed hob, the Brahmasthan), they are believed to harmonise the zone without construction. Use copper or crystal ones; lead pyramids specifically for SW deficiencies.";
+  if (has("salt")) return "Sea-salt is a classic absorber of dense energy. A small bowl in a toilet in a sensitive zone, or in a room that feels heavy — replaced every week without touching the old salt to other surfaces — is among the simplest effective remedies. Mopping floors with rock-salt water once a week refreshes the whole unit.";
+  if (has("mirror")) return "Mirrors virtually extend a zone. On the inner NE wall they compensate a NE cut; facing the cash locker they 'double' Kubera's blessing. Never place mirrors in the SW or facing the bed — both scatter stability.";
+  if (has("plant","tulsi","tree"))
+    return "Tulsi in the NE or N is the most sattvic plant remedy. Money plant grows well in the N (Kubera). Avoid thorny plants (except rose) and large trees in the NE; heavy trees belong S/SW where they shield the home.";
+  if (has("aquarium","fish")) return "An aquarium with active fish belongs in the N or NE of the living area — moving water in Kubera's field is held to activate income streams. Never in a bedroom, kitchen or the SW.";
+  if (has("wind chime","chime")) return "Metal wind chimes suit the NW and W (Vayu's zones) — their movement keeps support-energy circulating. Avoid heavy chimes in the NE where stillness is preferred.";
+  if (has("swastik","om","symbol","toran")) return "A copper or haldi-kumkum Swastik with Om above the main door is the standard entrance blessing, along with fresh torans on festival days. Shubh-Labh on either side of the door invites sustained prosperity.";
+
+  /* room lookups */
+  for (const room of ROOMS){
+    const key = room.name.toLowerCase().split(" ")[0];
+    if (q.includes(key) || (room.id==="master"&&has("bedroom","bed room")) || (room.id.startsWith("toilet")&&has("toilet","bathroom","washroom")) || (room.id==="pooja"&&has("pooja","mandir","temple","puja")) || (room.id==="stairs"&&has("stair","steps")) || (room.id==="ugtank"&&has("borewell","bore well","underground tank"))){
+      const placed = r.rooms.find(x=>x.id===room.id);
+      return `${room.name} — ideal zones: ${room.ideal.join(", ")}${room.ok.length?"; acceptable: "+room.ok.join(", "):""}${room.severe.length?"; strictly avoid: "+room.severe.map(z=>z==="C"?"Center":z).join(", "):""}.\nWhy: ${room.why}.` +
+        (placed?`\n\nIn your unit it is placed in ${placed.location} — ${placed.verdict==="good"?"well placed.":"see the remedies section for the prescribed correction."}`:`\n\nNot mapped in your current report.`);
+    }
+  }
+  /* direction lookups */
+  for (const d of DIRS.slice().sort((a,b)=>b.length-a.length)){
+    const full = DIR_FULL[d].toLowerCase();
+    if (q.includes(d.toLowerCase()+" ")||q.endsWith(d.toLowerCase())||q.includes(full.split(" (")[0])){
+      const m = DIR_META[d]; const z = r.zones.find(x=>x.dir===d);
+      return `${d} — ${DIR_FULL[d]}\nDeity: ${m.deity} · Element: ${m.element} · Governs: ${m.theme}\nIdeal use: ${m.ideal}.` +
+        (z&&z.verdict?`\n\nIn your unit: ${z.observed} — ${z.verdict==="good"?"balanced.":"flagged; check the remedies section."}`:`\n\nNo activity mapped there in your report — keep it clean and purposeful.`);
+    }
+  }
+  if (has("plot","shape","slope","road","cut","extension"))
+    return "Your plot readings:\n\n"+r.plotFindings.map(p=>`• ${p.label}: ${p.note}`).join("\n")+"\n\nGeneral rules: square/rectangular plots are ideal; NE extensions bless, NE cuts wound; ground should fall toward NE; roads on N/E/NE elevate, SW thrusts press.";
+  if (has("element","pancha","mahabhoota","five"))
+    return "Pancha Mahabhoota in your unit:\n\n"+r.elements.map(e=>`• ${e.element}: ${e.state} — ${e.note}`).join("\n")+"\n\nZones: Water N/NE · Air E/NW · Fire SE/S · Earth SW · Space at the centre.";
+  return "I can answer from the embedded Shastra on: your score & remedies, the entrance & padas, any of the 16 directions, any room (kitchen, bedrooms, pooja, toilets, staircase, tanks, septic, locker…), colours, mulank & planets, plot shape/slope/roads, the five elements, Brahmasthan, muhurta for griha pravesh, and remedies like pyramids, salt, mirrors, plants, aquariums or Swastik. Ask me about any of these.";
+}
+
+const STARTERS = ["Which remedy should I do first?","What colours suit my bedroom as per my mulank?","Tell me about the South-West zone","Guidance for griha pravesh muhurta"];
 function renderChat(){
-  const log = $("chatLog");
-  if (!chat.length){
-    log.innerHTML = `<div style="color:var(--muted);font-size:13.5px;line-height:2">Try asking:<br>` +
-      STARTERS.map(q=>`<div><span class="qchip" onclick="prefill('${q.replace(/'/g,"\\'")}')">${q}</span></div>`).join("") + `</div>`;
+  const log=$("chatLog");
+  if(!chat.length){
+    log.innerHTML=`<div style="color:var(--muted);font-size:13.5px;line-height:2">Try asking:<br>`+STARTERS.map(s=>`<span class="qchip" onclick="prefill('${s.replace(/'/g,"\\'")}')">${s}</span>`).join("")+`</div>`;
   } else {
-    log.innerHTML = chat.map(m=>`<div class="bubble ${m.role==="user"?"user":"ai"}">${esc(m.content)}</div>`).join("") +
-      (chatBusy?`<div style="color:var(--muted);font-size:13px">Acharya is consulting the mandala…</div>`:"");
+    log.innerHTML=chat.map(m=>`<div class="bubble ${m.role==="user"?"user":"ai"}">${esc(m.content)}</div>`).join("");
   }
-  log.scrollTop = log.scrollHeight;
+  log.scrollTop=log.scrollHeight;
 }
-window.prefill = (q)=>{ $("chatInput").value=q; $("chatInput").focus(); };
-async function sendChat(){
-  const q = $("chatInput").value.trim();
-  if (!q || chatBusy || !report) return;
+window.prefill=(s)=>{ $("chatInput").value=s; $("chatInput").focus(); };
+function sendChat(){
+  const q=$("chatInput").value.trim();
+  if(!q||!report) return;
   chat.push({role:"user",content:q});
-  $("chatInput").value="";
-  chatBusy = true; renderChat();
-  try{
-    const first = {role:"user",content:
-      `${VASTU_CONTEXT}\n\n${contextText()}\n\nFULL VASTU REPORT ALREADY GENERATED:\n${JSON.stringify(report)}\n\nYou are now chatting with the customer/resident. Answer their questions about this report, Vastu principles, remedies, muhurta, or general Vastu queries. Be concise (under 180 words), warm and practical. If they ask something outside the drawings, answer from Vastu knowledge and say when something can't be verified from the plans.\n\nFirst question: ${chat[0].content}`};
-    const rest = chat.slice(1).map(m=>({role:m.role,content:m.content}));
-    const reply = await callClaude([first, ...rest]);
-    chat.push({role:"assistant",content:reply});
-  } catch(e){
-    chat.push({role:"assistant",content:"Sorry — I couldn't reach the analysis engine. Please try again."});
-  } finally{
-    chatBusy=false; renderChat();
-  }
+  chat.push({role:"assistant",content:acharyaAnswer(q)});
+  $("chatInput").value=""; renderChat();
 }
-$("chatSend").addEventListener("click", sendChat);
-$("chatInput").addEventListener("keydown", e=>{ if(e.key==="Enter") sendChat(); });
+$("chatSend").addEventListener("click",sendChat);
+$("chatInput").addEventListener("keydown",e=>{ if(e.key==="Enter") sendChat(); });
 </script>
 </body>
 </html>
